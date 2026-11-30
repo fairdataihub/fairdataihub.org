@@ -1,3 +1,10 @@
+# [2.102.0](https://github.com/fairdataihub/fairdataihub.org/compare/v2.101.2...v2.102.0) (2026-11-30)
+
+
+### Features
+
+* :sparkles: Add NASA MSW2026 FAIR4RS presentation to Codefair impact ([4ec20f3](https://github.com/fairdataihub/fairdataihub.org/commit/4ec20f3c386a9dbd034e681701d198db381110c7))
+
 ## [2.101.2](https://github.com/fairdataihub/fairdataihub.org/compare/v2.101.1...v2.101.2) (2026-11-22)
 
 
