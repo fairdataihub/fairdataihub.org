@@ -338,6 +338,17 @@
   },
   {
     "project": [
+      "codefair"
+    ],
+    "url": "https://doi.org/10.5281/zenodo.24230924",
+    "title": "FAIR Principles for Research Software: From Principles to Practical Guidelines",
+    "subtitle": "",
+    "citation": "Patel, B. (2026, September 15-17). FAIR Principles for Research Software: From Principles to Practical Guidelines. 2026 NASA SMD Mission Software Workshop (MSW2026), Pasadena, CA. Zenodo. https://doi.org/10.5281/zenodo.24230924",
+    "type": "Conference Presentations",
+    "year": 2026
+  },
+  {
+    "project": [
       "posters-science"
     ],
     "url": "https://doi.org/10.5281/zenodo.21830004",
