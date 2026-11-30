@@ -132,6 +132,50 @@ function drawFlake(ctx: CanvasRenderingContext2D, r: number) {
   ctx.stroke();
 }
 
+// Flake colours: cool slate grey so flakes read on white backgrounds.
+const STROKE = 'rgb(148, 163, 184)';
+const FILL = 'rgb(203, 213, 225)';
+const SHADOW = 'rgba(100, 116, 139, 0.4)';
+const SHADOW_BLUR = 2;
+const SPRITE_PAD = 4; // room around the flake for its shadow
+
+// Phones report a devicePixelRatio of 3; 2 looks the same for soft flakes
+// and pushes far fewer pixels.
+const MAX_DPR = 2;
+
+// Sizes are rounded to this step so a handful of cached sprites cover them all.
+const SIZE_STEP = 0.5;
+
+/**
+ * Pre-render one flake (shadow included) into a small offscreen canvas.
+ * Canvas shadows run a blur on every draw, which is very slow on mobile, so we
+ * pay that cost once per size instead of once per flake per frame.
+ */
+function makeSprite(crystal: boolean, r: number, dpr: number) {
+  const half = r + SPRITE_PAD;
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = Math.ceil(half * 2 * dpr);
+  const sctx = sprite.getContext('2d');
+  if (sctx) {
+    sctx.scale(dpr, dpr);
+    sctx.translate(half, half);
+    sctx.shadowColor = SHADOW;
+    sctx.shadowBlur = SHADOW_BLUR * dpr; // shadowBlur ignores the transform
+    if (crystal) {
+      sctx.strokeStyle = STROKE;
+      sctx.lineWidth = 1.1;
+      sctx.lineCap = 'round';
+      drawFlake(sctx, r);
+    } else {
+      sctx.fillStyle = FILL;
+      sctx.beginPath();
+      sctx.arc(0, 0, r, 0, Math.PI * 2);
+      sctx.fill();
+    }
+  }
+  return { canvas: sprite, half };
+}
+
 // Roughly one flake per this many square pixels, capped so large screens stay light.
 const AREA_PER_FLAKE = 18000;
 const MAX_FLAKES = 120;
@@ -169,6 +213,18 @@ export default function Snowfall() {
     let lastScrollY = window.scrollY;
     let scrollDelta = 0;
     let gust = 0;
+    let dpr = 1;
+    let sprites = new Map<string, ReturnType<typeof makeSprite>>();
+
+    const getSprite = (crystal: boolean, r: number) => {
+      const key = `${crystal ? 'c' : 'd'}${r}`;
+      let sprite = sprites.get(key);
+      if (!sprite) {
+        sprite = makeSprite(crystal, r, dpr);
+        sprites.set(key, sprite);
+      }
+      return sprite;
+    };
 
     const onScroll = () => {
       if (calm) return;
@@ -179,13 +235,14 @@ export default function Snowfall() {
     const makeFlake = (startAnywhere: boolean): Flake => {
       const crystal = Math.random() < CRYSTAL_RATIO;
       const size = Math.random(); // 0 = smallest, 1 = largest within its type
+      const rawR = crystal ? 3.5 + size * 4 : 1.8 + size * 2.2;
       return {
         crystal,
         depth: MIN_DEPTH + size * (MAX_DEPTH - MIN_DEPTH),
         x: Math.random() * width,
         y: startAnywhere ? Math.random() * height : -10,
         // Crystals: arm length. Dots: radius.
-        r: crystal ? 3.5 + size * 4 : 1.8 + size * 2.2,
+        r: Math.round(rawR / SIZE_STEP) * SIZE_STEP,
         speed: 20 + Math.random() * 40, // px per second
         drift: 10 + Math.random() * 20,
         phase: Math.random() * Math.PI * 2,
@@ -196,12 +253,15 @@ export default function Snowfall() {
     };
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      if (nextDpr !== dpr) {
+        dpr = nextDpr;
+        sprites = new Map(); // re-render sprites at the new resolution
+      }
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const target = Math.round(
         Math.min(MAX_FLAKES, (width * height) / AREA_PER_FLAKE) *
@@ -215,14 +275,8 @@ export default function Snowfall() {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
 
-      ctx.clearRect(0, 0, width, height);
-      // Cool slate grey so flakes read on white backgrounds.
-      ctx.strokeStyle = 'rgb(148, 163, 184)';
-      ctx.fillStyle = 'rgb(203, 213, 225)';
-      ctx.lineWidth = 1.1;
-      ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(100, 116, 139, 0.4)';
-      ctx.shadowBlur = 2;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Scrolling down moves content up, so flakes drift up with it.
       const scrolled = scrollDelta;
@@ -246,18 +300,18 @@ export default function Snowfall() {
           f.x = Math.random() * width;
         }
 
+        const sprite = getSprite(f.crystal, f.r);
+        const size = sprite.half * 2;
         ctx.globalAlpha = f.opacity;
         if (f.crystal) {
-          ctx.save();
-          ctx.translate(x, f.y);
-          ctx.rotate(f.rotation);
-          drawFlake(ctx, f.r);
-          ctx.restore();
+          // Rotate about the flake's centre, in CSS pixels scaled by dpr.
+          const cos = Math.cos(f.rotation) * dpr;
+          const sin = Math.sin(f.rotation) * dpr;
+          ctx.setTransform(cos, sin, -sin, cos, x * dpr, f.y * dpr);
         } else {
-          ctx.beginPath();
-          ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.setTransform(dpr, 0, 0, dpr, x * dpr, f.y * dpr);
         }
+        ctx.drawImage(sprite.canvas, -sprite.half, -sprite.half, size, size);
       }
       frame = requestAnimationFrame(tick);
     };
