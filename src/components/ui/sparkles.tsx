@@ -6,6 +6,7 @@ import { motion, useAnimation } from 'motion/react';
 import React, { useId } from 'react';
 import { useEffect, useState } from 'react';
 
+import { useSnowEnabled } from '@/components/ui/snowfall';
 import { cn } from '@/lib/utils';
 
 type ParticlesProps = {
@@ -19,6 +20,14 @@ type ParticlesProps = {
   particleColor?: string;
   particleDensity?: number;
 };
+// Phones get fewer particles and a 1x canvas. While snow is falling they also
+// freeze once faded in: the sparkle canvas spans the whole spotlight area and
+// sits under a CSS mask, so redrawing it every frame on top of the snow makes
+// the page stutter. Out of season (or with snow toggled off) they animate.
+const SMALL_SCREEN = '(max-width: 768px)';
+const SMALL_SCREEN_DENSITY_SCALE = 0.4;
+const FADE_IN_SECONDS = 1;
+
 export const SparklesCore = (props: ParticlesProps) => {
   const {
     id,
@@ -31,7 +40,12 @@ export const SparklesCore = (props: ParticlesProps) => {
     particleDensity,
   } = props;
   const [init, setInit] = useState(false);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+  // Changing this reloads the particles with the matching options.
+  const snowEnabled = useSnowEnabled();
+  const freeze = isSmallScreen && snowEnabled === true;
   useEffect(() => {
+    setIsSmallScreen(window.matchMedia(SMALL_SCREEN).matches);
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
     }).then(() => {
@@ -42,12 +56,14 @@ export const SparklesCore = (props: ParticlesProps) => {
 
   const particlesLoaded = async (container?: Container) => {
     if (container) {
-      controls.start({
+      await controls.start({
         opacity: 1,
         transition: {
-          duration: 1,
+          duration: FADE_IN_SECONDS,
         },
       });
+      // Twinkle during the fade-in, then hold still so the canvas stops redrawing.
+      if (freeze && !container.destroyed) container.pause();
     }
   };
 
@@ -70,11 +86,14 @@ export const SparklesCore = (props: ParticlesProps) => {
               zIndex: 1,
             },
 
-            fpsLimit: 120,
+            fpsLimit: 60,
+            // Frozen sparkles pause for good after the fade-in; don't auto-resume.
+            pauseOnBlur: !freeze,
+            pauseOnOutsideViewport: !freeze,
             interactivity: {
               events: {
                 onClick: {
-                  enable: true,
+                  enable: !freeze,
                   mode: `push`,
                 },
                 onHover: {
@@ -231,7 +250,9 @@ export const SparklesCore = (props: ParticlesProps) => {
                   mode: `delete`,
                   value: 0,
                 },
-                value: particleDensity || 120,
+                value:
+                  (particleDensity || 120) *
+                  (isSmallScreen ? SMALL_SCREEN_DENSITY_SCALE : 1),
               },
               opacity: {
                 value: {
@@ -426,7 +447,7 @@ export const SparklesCore = (props: ParticlesProps) => {
                 speed: 1,
               },
             },
-            detectRetina: true,
+            detectRetina: !isSmallScreen,
           }}
         />
       )}

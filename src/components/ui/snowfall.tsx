@@ -57,7 +57,7 @@ function subscribe(listener: () => void) {
  * null during SSR/hydration and outside snow season; otherwise the visitor's
  * saved or default choice.
  */
-function useSnowEnabled() {
+export function useSnowEnabled() {
   return useSyncExternalStore(subscribe, getEnabled, () => null);
 }
 
