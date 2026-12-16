@@ -1,3 +1,10 @@
+# [2.103.0](https://github.com/fairdataihub/fairdataihub.org/compare/v2.102.0...v2.103.0) (2026-12-16)
+
+
+### Features
+
+* Add PosterSentry preprint to publications ([#811](https://github.com/fairdataihub/fairdataihub.org/issues/811)) ([1ad7bbf](https://github.com/fairdataihub/fairdataihub.org/commit/1ad7bbf504a41f8f065f9f900f4af5ab3a9a6c75))
+
 # [2.102.0](https://github.com/fairdataihub/fairdataihub.org/compare/v2.101.2...v2.102.0) (2026-11-30)
 
 
