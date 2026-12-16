@@ -1,6 +1,17 @@
 [
   {
     "project": [
+      "poster-sentry",
+      "posters-science"
+    ],
+    "title": "PosterSentry: A Lightweight Multimodal Classifier for Detecting Scientific Posters in Open Repositories",
+    "url": "https://doi.org/10.48550/arXiv.2612.13588",
+    "citation": "O’Neill, J., Portillo, D., Zeinali, N., Soundarajan, S., Blake, G. F., Sarin, P., Buttrick, A., & Patel, B. (2026). PosterSentry: A Lightweight Multimodal Classifier for Detecting Scientific Posters in Open Repositories. arXiv. https://doi.org/10.48550/arXiv.2612.13588",
+    "type": "Preprints",
+    "year": 2026
+  },
+  {
+    "project": [
       "aireadi",
       "posters-science"
     ],
