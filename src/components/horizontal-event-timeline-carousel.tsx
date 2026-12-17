@@ -116,19 +116,20 @@ function TimelineSlide({
         }}
         onClick={() => goTo(index)}
         className={[
-          `relative w-80 cursor-pointer overflow-hidden rounded-2xl`,
-          `bg-white shadow-lg transition-[transform,box-shadow] duration-500 hover:shadow-xl`,
+          `relative flex min-h-88 w-80 cursor-pointer flex-col overflow-hidden rounded-2xl border`,
+          `bg-white shadow-lg transition-shadow duration-500 hover:shadow-xl`,
           isActive
-            ? `ring-primary/40 ring-4`
-            : `scale-95 border border-pink-300/10`,
+            ? `ring-primary/40 border-transparent ring-4`
+            : `border-stone-200`,
           prefersReducedMotion ? `transition-none` : ``,
         ].join(` `)}
       >
-        <Card className="border-0 shadow-none">
+        <Card className="border-0 py-0 shadow-none">
           <CardContent className="flex flex-col p-0">
             {/* header */}
             <div className="flex flex-col items-center px-6 pt-6 pb-4 text-center">
-              <h3 className="text-primary-dark mt-1 text-lg font-bold">
+              {/* reserve two lines so dates and dividers align across cards */}
+              <h3 className="text-primary-dark flex min-h-14 items-end justify-center text-lg font-bold">
                 {item.title}
               </h3>
               <p className="mt-1 text-xs font-medium text-slate-600">
