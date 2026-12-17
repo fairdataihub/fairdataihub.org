@@ -1,3 +1,10 @@
+# [2.105.0](https://github.com/fairdataihub/fairdataihub.org/compare/v2.104.1...v2.105.0) (2026-12-17)
+
+
+### Features
+
+* update contact form ([955ff0e](https://github.com/fairdataihub/fairdataihub.org/commit/955ff0e559f335954995d9478c6be5fbbf1ca5d8))
+
 ## [2.104.1](https://github.com/fairdataihub/fairdataihub.org/compare/v2.104.0...v2.104.1) (2026-12-17)
 
 
