@@ -1,3 +1,10 @@
+## [2.104.1](https://github.com/fairdataihub/fairdataihub.org/compare/v2.104.0...v2.104.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* improve accessibility ([26d5050](https://github.com/fairdataihub/fairdataihub.org/commit/26d505004c1099dba57aee4bd53d7abfeab1ac06))
+
 # [2.104.0](https://github.com/fairdataihub/fairdataihub.org/compare/v2.103.1...v2.104.0) (2026-12-17)
 
 
