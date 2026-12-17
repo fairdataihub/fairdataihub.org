@@ -1,38 +1,22 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
-import ProjectCard from '@/components/project/projectCard';
+import ProjectCard, { type Project } from '@/components/project/projectCard';
 import Seo from '@/components/seo/seo';
 
 import PROJECTS from '@/public/projects/projects.json';
 
-type Project = {
-  slug: string; // link href
-  title: string;
-  subtitle?: string;
-  description: string;
-  completed?: boolean;
-  startDate?: string;
-  endDate?: string;
-  image: {
-    src: string;
-    alt: string;
-    width?: number;
-    height?: number;
-    contain?: boolean;
-  };
-  // category?: string;
-  badges?: string[]; // extra tags
-};
+type ProjectEntry = Project & { completed: boolean };
 
 export default function ProjectsPage() {
-  const projects: Project[] = PROJECTS;
+  const projects = PROJECTS as ProjectEntry[];
   const ongoingProjects = projects.filter((p) => !p.completed);
   const completedProjects = projects.filter((p) => p.completed);
 
   return (
     <div className="relative pt-26">
       <Seo
-        templateDescription="Explore the projects we build at the FAIR Data Innovations Hub-modern, open-source tools and platforms that help researchers follow FAIR principles."
+        templateTitle="Projects"
+        templateDescription="Explore the projects we build at the FAIR Data Innovations Hub: modern, open-source tools and platforms that help researchers follow FAIR principles."
         templateImage="https://fairdataihub.org/thumbnails/index.png"
       />
 
@@ -58,54 +42,37 @@ export default function ProjectsPage() {
           <div className="via-primary/60 h-px w-full bg-linear-to-r from-transparent to-transparent" />
         </motion.div>
 
-        {/* Grid */}
-        <AnimatePresence mode="popLayout">
-          <h2 className="my-4 text-lg font-bold tracking-wider text-stone-600 uppercase underline underline-offset-5">
+        <section aria-labelledby="ongoing-projects">
+          <h2
+            id="ongoing-projects"
+            className="my-4 text-lg font-bold tracking-wider text-stone-600 uppercase underline underline-offset-5 dark:text-stone-300"
+          >
             Ongoing
           </h2>
-          <motion.ul
-            layout
-            className="grid auto-rows-[1fr] grid-cols-1 content-start items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3"
-            initial={false}
-          >
-            {ongoingProjects.map((p, idx) => (
-              <motion.li
-                layout
-                key={p.slug}
-                className="h-full"
-                initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.98 }}
-                transition={{ duration: 0.25, delay: idx * 0.02 }}
-              >
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ongoingProjects.map((p) => (
+              <li key={p.slug}>
                 <ProjectCard project={p} />
-              </motion.li>
+              </li>
             ))}
-          </motion.ul>
+          </ul>
+        </section>
 
-          <h2 className="my-4 mt-24 text-lg font-bold tracking-wider text-stone-600 uppercase underline underline-offset-5">
+        <section aria-labelledby="completed-projects" className="mt-16">
+          <h2
+            id="completed-projects"
+            className="my-4 text-lg font-bold tracking-wider text-stone-600 uppercase underline underline-offset-5 dark:text-stone-300"
+          >
             Completed
           </h2>
-          <motion.ul
-            layout
-            className="grid auto-rows-[1fr] grid-cols-1 content-start items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3"
-            initial={false}
-          >
-            {completedProjects.map((p, idx) => (
-              <motion.li
-                layout
-                key={p.slug}
-                className="h-full"
-                initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.98 }}
-                transition={{ duration: 0.25, delay: idx * 0.02 }}
-              >
-                <ProjectCard project={p} />
-              </motion.li>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {completedProjects.map((p) => (
+              <li key={p.slug}>
+                <ProjectCard project={p} compact />
+              </li>
             ))}
-          </motion.ul>
-        </AnimatePresence>
+          </ul>
+        </section>
       </section>
     </div>
   );

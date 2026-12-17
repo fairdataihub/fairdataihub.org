@@ -5,10 +5,13 @@ import React from 'react';
 
 export type ProjectImage = {
   src: string | StaticImageData;
-  alt: string;
-  width?: number;
-  height?: number;
-  contain?: boolean;
+  kind: 'logo' | 'illustration';
+};
+
+// How each kind of image sits inside the card's image area
+const IMAGE_CLASSES: Record<ProjectImage['kind'], string> = {
+  logo: 'object-contain px-12 py-7',
+  illustration: 'object-contain p-2',
 };
 
 export type Project = {
@@ -20,42 +23,47 @@ export type Project = {
   badges?: string[];
 };
 
-export default function ProjectCard({ project }: { project: Project }) {
+type ProjectCardProps = {
+  project: Project;
+  /** Smaller card with only a small logo, used for completed projects */
+  compact?: boolean;
+};
+
+export default function ProjectCard({
+  project,
+  compact = false,
+}: ProjectCardProps) {
   const { slug, title, subtitle, description, image, badges } = project;
 
   return (
     <Link
       href={slug}
-      className="group focus-visible:ring-primary block touch-manipulation rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+      className="group focus-visible:ring-primary block h-full touch-manipulation rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
     >
-      <article
-        className="relative grid h-full min-h-112 overflow-hidden rounded-xl border border-stone-200 bg-white/90 shadow-sm transition-all duration-300 hover:border-pink-300"
-        style={{ gridTemplateRows: `auto 1fr` }}
-      >
-        <div className="relative h-44 w-full overflow-hidden bg-linear-to-b from-stone-50 to-white dark:from-stone-900 dark:to-stone-900">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.08)_0%,rgba(0,0,0,0)_60%)]" />
-          </div>
-
-          <div className="relative h-full w-full p-3">
+      <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 bg-white/90 shadow-sm transition-all duration-300 hover:border-pink-300">
+        {compact ? (
+          <div className="relative mx-4 mt-4 h-10">
             <Image
               src={image.src}
               alt=""
               fill
-              sizes="(min-width: 768px) 33vw, 100vw"
-              className={[
-                `h-full w-full object-contain pt-4`,
-                `scale-[.95] transform-gpu transition-transform duration-300`,
-                `group-hover:scale-100 group-focus:scale-100`,
-              ].join(` `)}
+              sizes="200px"
+              className="object-contain object-left"
               draggable={false}
-              priority={false}
             />
           </div>
-        </div>
+        ) : (
+          <div className="relative h-44 w-full overflow-hidden bg-linear-to-b from-stone-50 to-white dark:from-stone-900 dark:to-stone-900">
+            <Image
+              src={image.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className={`transform-gpu transition-transform duration-300 group-hover:scale-105 group-focus-visible:scale-105 ${IMAGE_CLASSES[image.kind]}`}
+              draggable={false}
+            />
+          </div>
+        )}
 
         <div className="flex flex-1 flex-col gap-2 p-4">
           <h3 className="group-active:text-primary text-lg font-semibold text-stone-900 transition-colors group-hover:text-stone-950 dark:text-stone-100 dark:group-hover:text-white dark:group-active:text-white">
