@@ -1,3 +1,10 @@
+## [2.105.1](https://github.com/fairdataihub/fairdataihub.org/compare/v2.105.0...v2.105.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* broken link ([ee3dd26](https://github.com/fairdataihub/fairdataihub.org/commit/ee3dd26fa5792acc25a5a612741367148215dfc8))
+
 # [2.105.0](https://github.com/fairdataihub/fairdataihub.org/compare/v2.104.1...v2.105.0) (2026-12-17)
 
 
