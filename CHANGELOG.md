@@ -1,3 +1,10 @@
+## [2.103.1](https://github.com/fairdataihub/fairdataihub.org/compare/v2.103.0...v2.103.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* improve accessibility ([ffac335](https://github.com/fairdataihub/fairdataihub.org/commit/ffac3355b2d4e1897793b0db5477cb9bb28b622e))
+
 # [2.103.0](https://github.com/fairdataihub/fairdataihub.org/compare/v2.102.0...v2.103.0) (2026-12-16)
 
 
