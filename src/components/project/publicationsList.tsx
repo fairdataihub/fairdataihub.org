@@ -77,7 +77,7 @@ const PublicationsList: React.FC<PublicationsItemList> = ({
                       href={publication.url}
                       target="_blank"
                       rel="noopener"
-                      className="text-primary text-base leading-snug font-semibold underline-offset-2 hover:underline"
+                      className="text-primary-dark text-base leading-snug font-semibold underline-offset-2 hover:underline"
                       data-umami-event="Publication link"
                       data-umami-event-url={publication.url}
                     >

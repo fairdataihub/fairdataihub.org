@@ -76,10 +76,10 @@ const Aqua: React.FC<{ publications: any[] }> = ({ publications }) => {
       />
 
       <div className="mx-auto px-5 sm:px-10">
-        <div className="mx-auto flex max-w-screen-lg flex-col">
-          <h1 className="pb-5 text-left text-4xl font-black subpixel-antialiased md:mr-8">
+        <div className="mx-auto flex max-w-5xl flex-col">
+          <h2 className="pb-5 text-left text-4xl font-black subpixel-antialiased md:mr-8">
             Technology Stack
-          </h1>
+          </h2>
 
           <p className="font-asap mb-10 w-full text-lg text-black">
             AQUA utilized the main tool groups to develop the User Back end
@@ -87,37 +87,35 @@ const Aqua: React.FC<{ publications: any[] }> = ({ publications }) => {
             implemented with Python, Docker, SciGraph, and SQLite.
           </p>
 
-          <dl>
-            <div className="grid grid-cols-2 items-center justify-center gap-4 py-0 md:grid-cols-2 md:gap-3 md:py-1 lg:grid-cols-4 lg:gap-4">
-              {[
-                {
-                  src: `/images/aqua/python-logo.png`,
-                  alt: `Python logo`,
-                },
-                {
-                  src: `/images/aqua/docker-logo.png`,
-                  alt: `Docker logo`,
-                },
-                {
-                  src: `/images/aqua/scigraph-logo.png`,
-                  alt: `SciGraph logo`,
-                },
-                {
-                  src: `/images/aqua/sqlite-logo.png`,
-                  alt: `SQLite logo`,
-                },
-              ].map((logo, index) => (
-                <Image
-                  key={index}
-                  className="h-auto !w-full object-scale-down !px-1"
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={238}
-                  height={70}
-                />
-              ))}
-            </div>
-          </dl>
+          <div className="grid grid-cols-2 items-center justify-center gap-4 py-0 md:grid-cols-2 md:gap-3 md:py-1 lg:grid-cols-4 lg:gap-4">
+            {[
+              {
+                src: `/images/aqua/python-logo.png`,
+                alt: `Python logo`,
+              },
+              {
+                src: `/images/aqua/docker-logo.png`,
+                alt: `Docker logo`,
+              },
+              {
+                src: `/images/aqua/scigraph-logo.png`,
+                alt: `SciGraph logo`,
+              },
+              {
+                src: `/images/aqua/sqlite-logo.png`,
+                alt: `SQLite logo`,
+              },
+            ].map((logo, index) => (
+              <Image
+                key={index}
+                className="h-auto w-full! object-scale-down px-1!"
+                src={logo.src}
+                alt={logo.alt}
+                width={238}
+                height={70}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

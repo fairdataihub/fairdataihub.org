@@ -1,7 +1,67 @@
 import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import Marquee from 'react-fast-marquee';
 
+import { useAnimationsEnabled } from '@/lib/motionPreference';
+
+type Logo = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  href: string;
+};
+
+function CollaboratorLink({
+  logo,
+  tabIndex,
+}: {
+  logo: Logo;
+  tabIndex?: number;
+}) {
+  return (
+    <a
+      href={logo.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={tabIndex}
+    >
+      <Image
+        className="px-4! transition-all duration-100 hover:grayscale-0 sm:grayscale"
+        src={logo.src}
+        alt={logo.alt}
+        width={logo.width}
+        height={logo.height}
+      />
+    </a>
+  );
+}
+
+// The marquee clones its children to loop. Keep the clones out of the tab order
+// and the accessibility tree so each logo is reached and announced once.
+function hideClones(container: HTMLDivElement | null) {
+  const [, ...clones] = container?.querySelectorAll(`.rfm-marquee`) ?? [];
+
+  clones.forEach((clone) => {
+    clone.setAttribute(`aria-hidden`, `true`);
+    clone
+      .querySelectorAll(`a`)
+      .forEach((link) => link.setAttribute(`tabindex`, `-1`));
+  });
+}
+
 export default function Collaborators() {
+  const animationsEnabled = useAnimationsEnabled();
+  const [hasFocus, setHasFocus] = useState(false);
+  const [marqueeMounts, setMarqueeMounts] = useState(0);
+  // Must be an object ref: Marquee reads `.current` to work out its duration.
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  // Marquee renders nothing until it has mounted, so wait for onMount.
+  useEffect(() => {
+    hideClones(marqueeRef.current);
+  }, [marqueeMounts]);
+
   const logoImages = [
     {
       src: `/images/collaborators/ucsf-logo.png`,
@@ -109,33 +169,59 @@ export default function Collaborators() {
         </p>
       </div>
 
-      <div className="mb-2">
-        <Marquee
-          speed={60}
-          gradient={true}
-          gradientWidth="25p"
-          pauseOnHover={true}
-          className="marquee-override"
-        >
-          {/* Duplicate the logos to make the marquee longer */}
-          {[...logoImages, ...logoImages].map((logo, index) => (
-            <div
-              key={index}
-              className="mx-2 flex h-full w-full items-center justify-center"
-            >
-              <a href={logo.href} target="_blank" rel="noopener noreferrer">
-                <Image
-                  className="px-4! transition-all duration-100 hover:grayscale-0 sm:grayscale"
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={logo.width}
-                  height={logo.height}
-                />
-              </a>
-            </div>
-          ))}
-        </Marquee>
+      {/* Hold the logos still while one of them has keyboard focus */}
+      <div
+        className="mb-2"
+        onFocus={() => setHasFocus(true)}
+        onBlur={(e) => {
+          if (e.currentTarget.contains(e.relatedTarget)) return;
+          setHasFocus(false);
+          // Undo any sideways scroll the browser did to reveal the focused logo.
+          e.currentTarget
+            .querySelector(`.rfm-marquee-container`)
+            ?.scrollTo({ left: 0 });
+        }}
+      >
+        {animationsEnabled ? (
+          <Marquee
+            ref={marqueeRef}
+            onMount={() => setMarqueeMounts((count) => count + 1)}
+            play={!hasFocus}
+            speed={60}
+            gradient={true}
+            gradientWidth="25p"
+            pauseOnHover={true}
+            className="marquee-override"
+          >
+            {/* Duplicate the logos to make the marquee longer */}
+            {[...logoImages, ...logoImages].map((logo, index) => {
+              const isDuplicate = index >= logoImages.length;
+
+              return (
+                <div
+                  key={index}
+                  aria-hidden={isDuplicate || undefined}
+                  className="mx-2 flex h-full w-full items-center justify-center"
+                >
+                  <CollaboratorLink
+                    logo={logo}
+                    tabIndex={isDuplicate ? -1 : undefined}
+                  />
+                </div>
+              );
+            })}
+          </Marquee>
+        ) : (
+          <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4">
+            {logoImages.map((logo) => (
+              <li key={logo.href}>
+                <CollaboratorLink logo={logo} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+
       <p className="w-full text-center text-xs font-medium text-gray-500">
         Disclaimer: All logos are used with adequate permissions. Opinions,
         interpretations, conclusions and recommendations are those of the FAIR

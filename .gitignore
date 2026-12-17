@@ -45,3 +45,6 @@ public/blog/atom.xml
 rss.xml
 atom.xml
 sitemap-0.xml
+
+# typescript
+*.tsbuildinfo

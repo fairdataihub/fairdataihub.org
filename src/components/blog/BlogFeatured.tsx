@@ -92,7 +92,7 @@ export default function BlogFeatured({
                       {i > 0 && <span className="mr-0.5">,</span>}
                       <Link
                         href={`/authors/${author.id}`}
-                        className="hover:underline"
+                        className="inline-flex min-h-6 items-center hover:underline"
                       >
                         {author.name}
                       </Link>
@@ -109,10 +109,7 @@ export default function BlogFeatured({
           {category && (
             <>
               <span className="text-slate-300 select-none">•</span>
-              <div
-                aria-label={`View posts in ${category} category`}
-                className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900"
-              >
+              <div className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900">
                 {category}
               </div>
             </>
@@ -145,7 +142,7 @@ export default function BlogFeatured({
 
       <Link
         href={`/blog/${slug}`}
-        className="absolute inset-0"
+        className="focus-visible:ring-primary absolute inset-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
         aria-label={title}
       />
     </article>

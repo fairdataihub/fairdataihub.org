@@ -47,7 +47,7 @@ const Blog: React.FC<BlogProps> = ({ filteredBlogList }) => {
   const niceLabel = labelFromSlug(tag);
 
   return (
-    <section className="relative mx-auto mt-20 flex h-full w-full max-w-screen-xl flex-col overflow-hidden px-5 sm:px-10 sm:py-10">
+    <section className="relative mx-auto mt-20 flex h-full w-full max-w-7xl flex-col overflow-hidden px-5 sm:px-10 sm:py-10">
       <Seo
         templateTitle={`${niceLabel} - Tags`}
         templateUrl={`https://fairdataihub.org/tags/${tag}`}
@@ -62,34 +62,44 @@ const Blog: React.FC<BlogProps> = ({ filteredBlogList }) => {
           {filteredBlogList.length === 1 ? `post` : `posts`} tagged with &quot;
           {niceLabel}&quot;
         </h1>
-        <Link href="/tags" passHref>
-          <h2 className="text-url cursor-pointer text-left hover:underline">
-            View all tags
-          </h2>
+        <Link
+          href="/tags"
+          className="text-url cursor-pointer text-left hover:underline"
+        >
+          View all tags
         </Link>
       </div>
 
       <hr className="mx-6 my-2 border-dashed border-slate-200" />
 
-      {filteredBlogList.map((post, idx) => {
-        const { slug, frontMatter, timeToRead } = post;
+      <h2 className="sr-only">Posts</h2>
+      <ul className="list-none">
+        {filteredBlogList.map((post, idx) => {
+          const { slug, frontMatter, timeToRead } = post;
 
-        return (
-          <motion.div
-            key={slug}
-            layout
-            className="my-2 list-none"
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              transition: { duration: 0.2, delay: idx * 0.02, ease: `easeOut` },
-            }}
-            viewport={{ once: true, amount: 0.1, margin: `0px 0px 150px 0px` }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
-          >
-            <ul>
+          return (
+            <motion.li
+              key={slug}
+              layout
+              className="my-2 list-none"
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: {
+                  duration: 0.2,
+                  delay: idx * 0.02,
+                  ease: `easeOut`,
+                },
+              }}
+              viewport={{
+                once: true,
+                amount: 0.1,
+                margin: `0px 0px 150px 0px`,
+              }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            >
               <BlogListItem
                 slug={slug}
                 title={frontMatter.title}
@@ -102,10 +112,10 @@ const Blog: React.FC<BlogProps> = ({ filteredBlogList }) => {
                 category={frontMatter.category}
                 authors={frontMatter.authors}
               />
-            </ul>
-          </motion.div>
-        );
-      })}
+            </motion.li>
+          );
+        })}
+      </ul>
     </section>
   );
 };

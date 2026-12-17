@@ -88,7 +88,7 @@ const ProjectInfoSection: React.FC<InfoSectionProps> = ({
                       href={link.href}
                       target={link.target || `_blank`}
                       rel={link.rel || `noopener`}
-                      className="text-primary group/link relative inline-flex items-center gap-1 text-sm font-semibold transition-colors duration-300 hover:text-pink-700"
+                      className="text-primary-dark group/link relative inline-flex items-center gap-1 text-sm font-semibold transition-colors duration-300 hover:text-pink-700"
                     >
                       <span className="relative z-20 inline-flex items-center gap-1">
                         {link.text}

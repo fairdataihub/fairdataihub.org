@@ -25,7 +25,6 @@ interface PostProps {
     imageAuthor: string;
     imageAuthorLink: string;
     subtitle: string;
-    category: string;
     location: string;
     type: string;
   };
@@ -41,7 +40,6 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
     heroImage,
     imageAuthor,
     imageAuthorLink,
-    category,
     subtitle,
     type,
     location,
@@ -51,7 +49,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
     navigator.clipboard
       .writeText(`https://fairdataihub.org/events/${slug}`)
       .then(() => {
-        toast.success(`Copied to clipboard succesfully.`, {
+        toast.success(`Copied to clipboard successfully.`, {
           position: `bottom-right`,
           autoClose: 5000,
           hideProgressBar: false,
@@ -75,7 +73,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
   };
 
   return (
-    <div className="relative mx-auto mt-20 flex h-full w-full max-w-screen-xl flex-col justify-center sm:flex-row">
+    <div className="relative mx-auto mt-20 flex h-full w-full max-w-7xl flex-col justify-center sm:flex-row">
       <Seo
         templateTitle={`${title} - Events`}
         templateDescription={subtitle}
@@ -93,9 +91,9 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
         </div>
       </Link>
 
-      <div className="relative mx-auto flex h-full w-full max-w-screen-lg flex-col overflow-hidden px-5 py-5 sm:px-10 sm:py-20">
-        <div className="group relative mb-10 h-full w-full before:pointer-events-none before:absolute before:bottom-0 before:z-10 before:block before:h-0 before:w-full before:bg-gradient-to-r before:from-pink-400 before:to-fuchsia-700 before:opacity-60 before:content-['']">
-          <div className="relative flex h-auto min-h-[200px] w-full items-center justify-center sm:min-h-[300px] md:min-h-[450px]">
+      <div className="relative mx-auto flex h-full w-full max-w-5xl flex-col overflow-hidden px-5 py-5 sm:px-10 sm:py-20">
+        <div className="group relative mb-10 h-full w-full before:pointer-events-none before:absolute before:bottom-0 before:z-10 before:block before:h-0 before:w-full before:bg-linear-to-r before:from-pink-400 before:to-fuchsia-700 before:opacity-60 before:content-['']">
+          <div className="relative flex h-auto min-h-50 w-full items-center justify-center sm:min-h-75 md:min-h-112.5">
             <Image
               src={heroImage}
               alt={title}
@@ -108,12 +106,12 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
           {imageAuthorLink && (
             <a
               href={imageAuthorLink}
-              aria-label="Image author"
+              aria-label={`Photo by ${imageAuthor}`}
               target="_blank"
               rel="noopener"
-              className="absolute right-1 bottom-1 z-20 flex flex-row justify-center opacity-0 transition-all group-hover:opacity-100"
+              className="absolute right-1 bottom-1 z-20 flex flex-row justify-center opacity-0 transition-all group-hover:opacity-100 focus-visible:opacity-100"
             >
-              <div className="glass-container flex items-center justify-center rounded-md px-1 py-[2px] text-slate-700 transition-all hover:text-black">
+              <div className="glass-container flex items-center justify-center rounded-md px-1 py-0.5 text-slate-700 transition-all hover:text-black">
                 <Icon icon="ic:baseline-photo-camera-front" />
                 {` `}
                 <span className="ml-1 text-xs">{imageAuthor}</span>
@@ -122,14 +120,8 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
           )}
         </div>
         <div className=" ">
-          <Link href={`/category/${category}`} passHref>
-            <h3 className="text-accent mb-2 cursor-pointer text-lg font-bold hover:underline">
-              {category}
-            </h3>
-          </Link>
-
-          <div className="my-2 flex items-center justify-between">
-            <div className="flex items-center gap-2">
+          <div className="my-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="me-2 rounded bg-purple-100 px-2.5 py-0.5 text-sm font-medium text-purple-800">
                 {type}
               </span>
@@ -166,7 +158,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
               href={`http://twitter.com/share?text=I just read this article and think y'all need to take a look at this&url=https://fairdataihub.org/events/${slug}&hashtags=FAIRData,OpenScience,OpenSource`}
               target="_blank"
               rel="noopener"
-              className="hover:text-accent mx-2 text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="Twitter"
               aria-label="Share on Twitter"
@@ -177,7 +169,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
               href={`https://www.facebook.com/sharer/sharer.php?u=https://fairdataihub.org/events/${slug}"`}
               target="_blank"
               rel="noopener"
-              className="hover:text-accent mx-2 text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="Facebook"
               aria-label="Share on Facebook"
@@ -188,7 +180,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
               href={`https://www.linkedin.com/sharing/share-offsite/?url=https://fairdataihub.org/events/${slug}`}
               target="_blank"
               rel="noopener"
-              className="hover:text-accent mx-2 text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="LinkedIn"
               aria-label="Share on LinkedIn"
@@ -199,15 +191,16 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
                 height="20"
               />
             </a>
-            <div
+            <button
+              type="button"
               onClick={copyLinkToClipboard}
-              className="hover:text-accent mx-2 cursor-pointer text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 cursor-pointer items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="Copy URL"
-              aria-label="Copy to clipboard"
+              aria-label="Copy link to clipboard"
             >
               <Icon icon="akar-icons:link-chain" width="20" height="20" />
-            </div>
+            </button>
           </div>
 
           <div className="mt-10 mb-10">

@@ -43,10 +43,10 @@ export default function TeamCardOverlay({
       type="button"
       layout
       onClick={() => onOpen(profile)}
-      aria-label={`Open profile for ${profile.name}`}
+      aria-haspopup="dialog"
       className={[
         `group relative w-full overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm hover:cursor-pointer`,
-        `focus-visible:ring-primary/40 focus:outline-none focus-visible:ring-2`,
+        `focus-visible:ring-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`,
         `transition-shadow hover:shadow-lg`,
         className ?? ``,
       ].join(` `)}
@@ -54,7 +54,7 @@ export default function TeamCardOverlay({
       <div className={[`relative w-full`, cardHeight].join(` `)}>
         <Image
           src={profile.image}
-          alt={`Portrait of ${profile.name}`}
+          alt=""
           placeholder={profile.blurDataURL ? `blur` : `empty`}
           blurDataURL={profile.blurDataURL}
           fill
@@ -63,13 +63,13 @@ export default function TeamCardOverlay({
         />
 
         {/* Bottom gradient */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
 
         {/* Text overlay */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-4">
-          <h3 className="text-left text-2xl leading-tight font-extrabold text-white drop-shadow">
+          <span className="block text-left text-2xl leading-tight font-extrabold text-white drop-shadow">
             {profile.name}
-          </h3>
+          </span>
           {profile?.title && (
             <div className="mt-1 flex items-start text-white/95">
               <Icon
@@ -77,7 +77,9 @@ export default function TeamCardOverlay({
                 className="mr-2 h-5 w-5"
                 aria-hidden
               />
-              <p className="text-sm font-semibold">{profile.title}</p>
+              <span className="text-left text-sm font-semibold">
+                {profile.title}
+              </span>
             </div>
           )}
         </div>

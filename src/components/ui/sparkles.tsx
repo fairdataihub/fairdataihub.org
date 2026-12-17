@@ -6,8 +6,10 @@ import { motion, useAnimation } from 'motion/react';
 import React, { useId } from 'react';
 import { useEffect, useState } from 'react';
 
-import { useSnowEnabled } from '@/components/ui/snowfall';
+import { useAnimationsEnabled } from '@/lib/motionPreference';
 import { cn } from '@/lib/utils';
+
+import { useSnowEnabled } from '@/components/ui/snowfall';
 
 type ParticlesProps = {
   id?: string;
@@ -43,7 +45,8 @@ export const SparklesCore = (props: ParticlesProps) => {
   const [isSmallScreen, setIsSmallScreen] = useState(false);
   // Changing this reloads the particles with the matching options.
   const snowEnabled = useSnowEnabled();
-  const freeze = isSmallScreen && snowEnabled === true;
+  const animationsEnabled = useAnimationsEnabled();
+  const freeze = !animationsEnabled || (isSmallScreen && snowEnabled === true);
   useEffect(() => {
     setIsSmallScreen(window.matchMedia(SMALL_SCREEN).matches);
     initParticlesEngine(async (engine) => {

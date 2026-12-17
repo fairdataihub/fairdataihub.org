@@ -1,7 +1,7 @@
 'use client';
 
 import { CalendarIcon } from '@radix-ui/react-icons';
-import { addDays, format } from 'date-fns';
+import { format } from 'date-fns';
 import * as React from 'react';
 import { DateRange } from 'react-day-picker';
 
@@ -17,19 +17,22 @@ import {
 
 interface DatePickerWithRangeProps {
   className?: string;
+  id?: string;
+  labelId?: string;
+  describedBy?: string;
   onDateRangeChange: (newDateRange: DateRange | undefined) => void; // Define the callback function prop.
   selectedDateRange: DateRange | undefined;
 }
 
 export function DatePickerWithRange({
   className,
+  id = `date`,
+  labelId,
+  describedBy,
   onDateRangeChange,
 }: DatePickerWithRangeProps) {
   const currentDate = new Date();
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: currentDate,
-    to: addDays(currentDate, 7),
-  });
+  const [date, setDate] = React.useState<DateRange | undefined>();
 
   // Function to handle changes in the date range and pass it to the parent component.
   const handleDateRangeChange = (newDateRange: DateRange | undefined) => {
@@ -42,14 +45,16 @@ export function DatePickerWithRange({
       <Popover>
         <PopoverTrigger asChild>
           <Button
-            id="date"
+            id={id}
+            aria-labelledby={labelId ? `${labelId} ${id}` : undefined}
+            aria-describedby={describedBy}
             variant={`outline`}
             className={cn(
               `mr-4 w-full justify-start text-left font-normal`,
               !date && `text-muted-foreground`,
             )}
           >
-            <CalendarIcon className="mr-2 h-4 w-4" />
+            <CalendarIcon className="mr-2 h-4 w-4" aria-hidden="true" />
             {date?.from ? (
               date.to ? (
                 <>
@@ -65,7 +70,7 @@ export function DatePickerWithRange({
           </Button>
         </PopoverTrigger>
 
-        <PopoverContent className="w-auto p-0" align="start">
+        <PopoverContent className="z-110 w-auto p-0" align="start">
           <Calendar
             initialFocus
             mode="range"

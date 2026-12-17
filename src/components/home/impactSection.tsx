@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function ImpactSection() {
   return (
     <section className="relative py-10">
-      <div className="container mx-auto max-w-screen-xl px-6">
+      <div className="container mx-auto max-w-7xl px-6">
         <div className="flex flex-col-reverse items-center justify-center md:flex-row">
           <div className="h-full w-full p-2 lg:max-w-2xl">
             <h2 className="text-left text-4xl font-extrabold text-stone-900 sm:text-4xl">
@@ -19,15 +19,13 @@ export default function ImpactSection() {
               </p>
 
               <div className="flex w-full justify-start py-5">
-                <Link href="/impact" passHref>
-                  <button
-                    type="button"
-                    className="w-max rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
-                    data-umami-event="Home page link"
-                    data-umami-event-value="See our impact"
-                  >
-                    See our impact
-                  </button>
+                <Link
+                  href="/impact"
+                  className="inline-block rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
+                  data-umami-event="Home page link"
+                  data-umami-event-value="See our impact"
+                >
+                  See our impact
                 </Link>
               </div>
             </div>
@@ -35,9 +33,9 @@ export default function ImpactSection() {
 
           <div className="flex w-full items-center justify-center p-8 lg:mt-0 lg:w-1/2">
             <Image
-              className="w-[400px] rounded-lg"
+              className="w-100 rounded-lg"
               src="/images/home/3d-impact.png"
-              alt="office content 1"
+              alt=""
               width={400}
               height={300}
             />

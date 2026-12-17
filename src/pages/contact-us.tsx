@@ -36,10 +36,10 @@ export default function ContactUs() {
         </div>
 
         <section className="z-10 py-55">
-          <div className="container mx-auto w-screen max-w-screen-md rounded-lg bg-gray-50 px-10 pt-12 pb-8 shadow-lg">
-            <h2 className="pt-3 pb-5 text-center text-3xl font-semibold sm:text-4xl">
+          <div className="container mx-auto w-screen max-w-3xl rounded-lg bg-gray-50 px-10 pt-12 pb-8 shadow-lg">
+            <h1 className="pt-3 pb-5 text-center text-3xl font-semibold sm:text-4xl">
               Let us know if you have any feedback or want to collaborate
-            </h2>
+            </h1>
 
             <iframe
               src="https://tally.so/embed/mRqBLd?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"

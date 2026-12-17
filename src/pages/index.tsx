@@ -107,15 +107,13 @@ export default function Home() {
               </div>
 
               <div className="flex w-full justify-start py-5">
-                <Link href="https://doi.org/10.1038/sdata.2016.18" passHref>
-                  <button
-                    type="button"
-                    className="w-max rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
-                    data-umami-event="Home page link"
-                    data-umami-event-value="Learn more about the FAIR Principles"
-                  >
-                    Learn more about the FAIR Principles
-                  </button>
+                <Link
+                  href="https://doi.org/10.1038/sdata.2016.18"
+                  className="inline-block rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
+                  data-umami-event="Home page link"
+                  data-umami-event-value="Learn more about the FAIR Principles"
+                >
+                  Learn more about the FAIR Principles
                 </Link>
               </div>
             </div>
@@ -124,7 +122,7 @@ export default function Home() {
               <img
                 className="w-100 rounded-lg"
                 src="/images/home/puzzle-collab-2.png"
-                alt="office content 1"
+                alt=""
               />
             </div>
           </div>
@@ -138,7 +136,7 @@ export default function Home() {
               <img
                 className="w-100 rounded-lg"
                 src="/images/home/fairdataihub-tools.png"
-                alt="office content 1"
+                alt=""
               />
             </div>
 
@@ -237,7 +235,7 @@ export default function Home() {
               <img
                 className="w-100 rounded-lg"
                 src="/images/home/3d-team.png"
-                alt="office content 1"
+                alt=""
               />
             </div>
 
@@ -256,15 +254,13 @@ export default function Home() {
               </p>
 
               <div className="flex w-full justify-start py-5">
-                <Link href="/team" passHref>
-                  <button
-                    type="button"
-                    className="w-max rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
-                    data-umami-event="Home page link"
-                    data-umami-event-value="Team"
-                  >
-                    Meet our team
-                  </button>
+                <Link
+                  href="/team"
+                  className="inline-block rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
+                  data-umami-event="Home page link"
+                  data-umami-event-value="Team"
+                >
+                  Meet our team
                 </Link>
               </div>
             </div>
@@ -292,7 +288,7 @@ export default function Home() {
               <img
                 className="w-100 rounded-lg"
                 src="/images/home/3d-contact.png"
-                alt="office content 1"
+                alt=""
               />
             </div>
 
@@ -308,15 +304,13 @@ export default function Home() {
               </p>
 
               <div className="flex w-full justify-start py-5">
-                <Link href="/contact-us" passHref>
-                  <button
-                    type="button"
-                    className="w-max rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
-                    data-umami-event="Home page link"
-                    data-umami-event-value="Team"
-                  >
-                    Contact us
-                  </button>
+                <Link
+                  href="/contact-us"
+                  className="inline-block rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"
+                  data-umami-event="Home page link"
+                  data-umami-event-value="Team"
+                >
+                  Contact us
                 </Link>
               </div>
             </div>

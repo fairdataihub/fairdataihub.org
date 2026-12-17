@@ -43,7 +43,7 @@ export default function ProjectAbout({
             className="group rounded-xl border border-pink-100 bg-gray-50 p-6 transition-all duration-300 hover:border-pink-300 hover:shadow-[0_8px_30px_rgba(219,39,119,0.08)]"
           >
             <div className="mb-3 flex items-center gap-3">
-              <div className="bg-primary/10 text-primary group-hover:bg-primary/20 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:shadow-[0_0_16px_rgba(219,39,119,0.25)]">
+              <div className="bg-primary/10 text-primary-dark group-hover:bg-primary/20 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:shadow-[0_0_16px_rgba(219,39,119,0.25)]">
                 <Icon icon={feature.icon} width={38} height={38} />
               </div>
               <h3 className="text-xl font-semibold text-stone-900">
@@ -60,7 +60,7 @@ export default function ProjectAbout({
                     href={feature.link.href}
                     target={feature.link.target}
                     rel={feature.link.rel}
-                    className="group/link text-primary relative inline-flex items-center gap-1 text-sm font-semibold transition-colors duration-300 hover:text-pink-700"
+                    className="group/link text-primary-dark relative inline-flex items-center gap-1 text-sm font-semibold transition-colors duration-300 hover:text-pink-700"
                   >
                     <span className="relative z-20 inline-flex items-center gap-1">
                       {feature.link.text}
@@ -70,7 +70,7 @@ export default function ProjectAbout({
                         height={18}
                       />
                     </span>
-                    <span className="absolute -bottom-1 left-1/2 h-[2px] w-0 bg-pink-600 transition-all duration-300 group-hover/link:left-0 group-hover/link:w-full" />
+                    <span className="absolute -bottom-1 left-1/2 h-0.5 w-0 bg-pink-600 transition-all duration-300 group-hover/link:left-0 group-hover/link:w-full" />
                   </a>
                 </div>
               )}

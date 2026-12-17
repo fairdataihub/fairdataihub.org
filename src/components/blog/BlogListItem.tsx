@@ -44,7 +44,7 @@ export default function BlogListItem({
   });
 
   return (
-    <motion.li
+    <motion.div
       initial="rest"
       whileHover="hover"
       animate="rest"
@@ -106,7 +106,7 @@ export default function BlogListItem({
                         {i > 0 && <span className="mr-0.5">,</span>}
                         <Link
                           href={`/authors/${author.id}`}
-                          className="hover:underline"
+                          className="inline-flex min-h-6 items-center hover:underline"
                         >
                           {author.name}
                         </Link>
@@ -162,8 +162,8 @@ export default function BlogListItem({
       <Link
         href={`/blog/${slug}`}
         className="absolute inset-0"
-        aria-label={`Open post: ${title}`}
+        aria-label={title}
       />
-    </motion.li>
+    </motion.div>
   );
 }

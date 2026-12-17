@@ -266,7 +266,7 @@ export default function Impact() {
           <label className="sr-only" htmlFor="impact-search">
             Search Impact
           </label>
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
+          <div className="focus-within:ring-primary flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2">
             <Icon
               icon="mdi:magnify"
               className="h-5 w-5 opacity-70"
@@ -277,7 +277,7 @@ export default function Impact() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search title, citation, project, type, year…"
-              className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-slate-500"
               type="text"
             />
           </div>
@@ -592,7 +592,7 @@ export default function Impact() {
                                 href={item.url}
                                 target="_blank"
                                 rel="noopener"
-                                className="text-primary text-base leading-snug font-semibold underline-offset-2 hover:underline"
+                                className="text-primary-dark text-base leading-snug font-semibold underline-offset-2 hover:underline"
                                 data-umami-event="Publication link"
                                 data-umami-event-url={item.url}
                               >

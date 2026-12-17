@@ -94,7 +94,7 @@ export const NavBody = ({ children, className }: NavBodyProps) => {
       }}
       transition={{ ease: `easeInOut`, duration: 0.3 }}
       className={cn(
-        `relative z-[60] mx-auto flex w-full max-w-screen-2xl flex-row items-center justify-between rounded-full px-8 py-4 lg:flex`,
+        `relative z-60 mx-auto flex w-full max-w-screen-2xl flex-row items-center justify-between rounded-full px-8 py-4 lg:flex`,
         `bg-white/80 dark:bg-neutral-950/80`,
         className,
       )}
@@ -108,7 +108,8 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
   const [_hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <motion.div
+    <motion.nav
+      aria-label="Main"
       onMouseLeave={() => setHovered(null)}
       className={cn(
         `ml-auto flex flex-row items-center justify-end space-x-6 text-sm font-medium text-zinc-600 transition duration-200 hover:text-zinc-800 lg:flex`,
@@ -124,10 +125,10 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           href={item.link}
         >
           <span className="relative z-20">{item.name}</span>
-          <span className="absolute bottom-0 left-1/2 h-[2px] w-0 bg-pink-600 transition-all duration-300 group-hover:left-0 group-hover:w-full"></span>
+          <span className="absolute bottom-0 left-1/2 h-0.5 w-0 bg-pink-600 transition-all duration-300 group-hover:left-0 group-hover:w-full"></span>
         </a>
       ))}
-    </motion.div>
+    </motion.nav>
   );
 };
 
@@ -172,17 +173,19 @@ export const MobileNavMenu = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
+        <motion.nav
+          id="mobile-menu"
+          aria-label="Main"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className={cn(
-            `absolute inset-x-0 top-14 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-lg bg-white px-4 py-8 shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset] dark:bg-neutral-950`,
+            `absolute inset-x-0 top-14 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-lg bg-white px-4 py-8 shadow-[0_0_24px_rgba(34,42,53,0.06),0_1px_1px_rgba(0,0,0,0.05),0_0_0_1px_rgba(34,42,53,0.04),0_0_4px_rgba(34,42,53,0.08),0_16px_68px_rgba(47,48,55,0.05),0_1px_0_rgba(255,255,255,0.1)_inset] dark:bg-neutral-950`,
             className,
           )}
         >
           {children}
-        </motion.div>
+        </motion.nav>
       )}
     </AnimatePresence>
   );
@@ -191,15 +194,21 @@ export const MobileNavMenu = ({
 export const MobileNavToggle = ({
   isOpen,
   onClick,
+  ref,
 }: {
   isOpen: boolean;
   onClick: () => void;
+  ref?: React.Ref<HTMLButtonElement>;
 }) => {
   return (
     <button
+      ref={ref}
+      type="button"
       onClick={onClick}
       className="flex h-8 w-8 items-center justify-center rounded-md text-black hover:bg-gray-100 lg:hidden dark:text-white dark:hover:bg-neutral-800"
-      aria-label={isOpen ? `Close menu` : `Open menu`}
+      aria-label="Menu"
+      aria-expanded={isOpen}
+      aria-controls={isOpen ? `mobile-menu` : undefined}
     >
       {isOpen ? (
         <Icon icon="mdi:close" className="h-6 w-6 text-black dark:text-white" />

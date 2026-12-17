@@ -13,7 +13,7 @@ export default function TermsOfUse() {
       />
 
       <section className="mx-auto mt-20 flex max-w-screen-2xl flex-col px-6 py-5 text-lg text-black sm:px-6 lg:px-8">
-        <h2 className="heading">Terms of Use</h2>
+        <h1 className="heading">Terms of Use</h1>
 
         <p className="subheading">Version 1.0</p>
 

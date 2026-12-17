@@ -3,6 +3,7 @@
 import { motion, MotionProps, useInView } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { useAnimationsEnabled } from '@/lib/motionPreference';
 import { cn } from '@/lib/utils';
 
 interface TypingAnimationProps extends MotionProps {
@@ -39,9 +40,11 @@ export function TypingAnimation({
   cursorStyle = `line`,
   ...props
 }: TypingAnimationProps) {
-  const MotionComponent = motion.create(Component, {
-    forwardMotionProps: true,
-  });
+  const MotionComponent = useMemo(
+    () => motion.create(Component, { forwardMotionProps: true }),
+    [Component],
+  );
+  const animationsEnabled = useAnimationsEnabled();
 
   const [displayedText, setDisplayedText] = useState<string>(``);
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
@@ -65,7 +68,8 @@ export function TypingAnimation({
   const shouldStart = startOnView ? isInView : true;
 
   useEffect(() => {
-    if (!shouldStart || wordsToAnimate.length === 0) return;
+    if (!animationsEnabled || !shouldStart || wordsToAnimate.length === 0)
+      return;
 
     const timeoutDelay =
       delay > 0 && displayedText === ``
@@ -85,12 +89,10 @@ export function TypingAnimation({
           if (currentCharIndex < graphemes.length) {
             setDisplayedText(graphemes.slice(0, currentCharIndex + 1).join(``));
             setCurrentCharIndex(currentCharIndex + 1);
-          } else {
-            if (hasMultipleWords || loop) {
-              const isLastWord = currentWordIndex === wordsToAnimate.length - 1;
-              if (!isLastWord || loop) {
-                setPhase(`pause`);
-              }
+          } else if (hasMultipleWords || loop) {
+            const isLastWord = currentWordIndex === wordsToAnimate.length - 1;
+            if (!isLastWord || loop) {
+              setPhase(`pause`);
             }
           }
           break;
@@ -114,6 +116,7 @@ export function TypingAnimation({
 
     return () => clearTimeout(timeout);
   }, [
+    animationsEnabled,
     shouldStart,
     phase,
     currentCharIndex,
@@ -159,11 +162,11 @@ export function TypingAnimation({
   return (
     <MotionComponent
       ref={elementRef}
-      className={cn(`leading-[5rem] tracking-[-0.02em]`, className)}
+      className={cn(`leading-20 tracking-[-0.02em]`, className)}
       {...props}
     >
-      {displayedText}
-      {shouldShowCursor && (
+      {animationsEnabled ? displayedText : wordsToAnimate[0]}
+      {animationsEnabled && shouldShowCursor && (
         <span
           className={cn(`inline-block`, blinkCursor && `animate-blink-cursor`)}
         >

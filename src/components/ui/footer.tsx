@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { MotionToggle } from './motion-toggle';
 import { SnowToggle } from './snowfall';
 
 export default function Footer() {
@@ -134,9 +135,9 @@ export default function Footer() {
             className="grid w-full grid-cols-2 gap-8 md:w-1/2 md:grid-cols-3 md:gap-6"
           >
             <nav aria-label="Company" className="flex flex-col">
-              <h3 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <h2 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 Company
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 <li className="footer-item">
                   <Link className="transition hover:text-pink-600" href="/team">
@@ -168,9 +169,9 @@ export default function Footer() {
             </nav>
 
             <nav aria-label="Legal" className="flex flex-col">
-              <h3 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <h2 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 Legal
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 <li className="footer-item">
                   <Link
@@ -200,9 +201,9 @@ export default function Footer() {
             </nav>
 
             <nav aria-label="Projects" className="flex flex-col">
-              <h3 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <h2 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 Projects
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 <li className="footer-item">
                   <Link
@@ -271,7 +272,10 @@ export default function Footer() {
             reserved.
           </p>
 
-          <SnowToggle />
+          <div className="flex items-center gap-3">
+            <MotionToggle />
+            <SnowToggle />
+          </div>
         </div>
       </div>
     </footer>

@@ -30,9 +30,10 @@ const PhotoPage: NextPage<Props> = ({ currentPhoto, images }) => {
         templateUrl={`https://fairdataihub.org/gallery/p/${photoId || currentPhoto.id}`}
         templateImage="https://kalai.fairdataihub.org/api/generate?app=fairdataihub&title=GalleryI&org=fairdataihub"
       />
-      <main className="mx-auto p-4">
+      <div className="mx-auto p-4">
+        <h1 className="sr-only">Photo Gallery</h1>
         <Carousel images={images} index={index} />
-      </main>
+      </div>
     </>
   );
 };

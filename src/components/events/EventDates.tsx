@@ -11,38 +11,37 @@ const EventDates: React.FC<EventDateItemProps> = ({
   endDateTime,
   short = false,
 }) => {
-  const isSameDay = dayjs(startDateTime).isSame(dayjs(endDateTime), `day`);
-  const isTimeProvided = dayjs(startDateTime).format(`hh:mm a`) !== `12:00 am`;
+  const start = dayjs(startDateTime);
+  const end = dayjs(endDateTime);
+  const isSameDay = start.isSame(end, `day`);
+  const isTimeProvided = start.format(`hh:mm a`) !== `12:00 am`;
+  const showTime = isTimeProvided && !short;
+
+  const displayFormat = showTime ? `MMMM D, YYYY - hh:mm a` : `MMMM D, YYYY`;
+  const machineFormat = showTime ? `YYYY-MM-DDTHH:mm` : `YYYY-MM-DD`;
 
   return (
-    <p className="font-medium text-slate-100">
-      <time>
-        {dayjs(startDateTime).format(
-          isTimeProvided
-            ? short
-              ? `MMMM D, YYYY`
-              : `MMMM D, YYYY - hh:mm a`
-            : `MMMM D, YYYY`,
-        )}
+    <span className="block font-medium text-white">
+      <time dateTime={start.format(machineFormat)}>
+        {start.format(displayFormat)}
       </time>
-      {` `}
-
-      {` `}
-      {isSameDay ? (
-        <time>{short ? '' : 'to ' + dayjs(endDateTime).format(`hh:mm a`)}</time>
-      ) : (
-        <time>
-          {'to ' +
-            dayjs(endDateTime).format(
-              isTimeProvided
-                ? short
-                  ? `MMMM D, YYYY`
-                  : `MMMM D, YYYY - hh:mm a`
-                : `MMMM D, YYYY`,
-            )}
-        </time>
+      {!isSameDay && (
+        <>
+          {` to `}
+          <time dateTime={end.format(machineFormat)}>
+            {end.format(displayFormat)}
+          </time>
+        </>
       )}
-    </p>
+      {isSameDay && !short && (
+        <>
+          {` to `}
+          <time dateTime={end.format(`YYYY-MM-DDTHH:mm`)}>
+            {end.format(`hh:mm a`)}
+          </time>
+        </>
+      )}
+    </span>
   );
 };
 

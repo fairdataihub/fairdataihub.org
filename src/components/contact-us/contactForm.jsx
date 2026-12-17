@@ -28,6 +28,15 @@ const errorNotify = () =>
     },
   );
 
+// Ties a field to its validation message for assistive technology.
+const errorProps = (name, errors, touched) => {
+  const invalid = Boolean(errors[name] && touched[name]);
+  return {
+    'aria-invalid': invalid,
+    'aria-describedby': invalid ? `${name}-error` : undefined,
+  };
+};
+
 const ContactForm = () => (
   <>
     <Formik
@@ -61,7 +70,7 @@ const ContactForm = () => (
         }
         return errors;
       }}
-      onSubmit={(values, { setSubmitting }) => {
+      onSubmit={(values, { setSubmitting, resetForm }) => {
         // post data to server
 
         fetch(`/api/contact`, {
@@ -72,7 +81,7 @@ const ContactForm = () => (
             const res = await response.json();
             if (res.success) {
               successNotify();
-              handleReset();
+              resetForm();
             } else {
               errorNotify();
             }
@@ -84,7 +93,7 @@ const ContactForm = () => (
         setSubmitting(false);
       }}
     >
-      {({ isSubmitting, dirty, handleReset }) => (
+      {({ isSubmitting, dirty, handleReset, errors, touched }) => (
         <Form>
           <div className="flex flex-col py-3">
             <label htmlFor="name" className="pb-2 text-base font-medium">
@@ -93,15 +102,16 @@ const ContactForm = () => (
 
             <Field
               type="text"
+              id="name"
               name="name"
-              className="font-asap mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black sm:text-lg"
+              aria-required="true"
+              {...errorProps('name', errors, touched)}
+              className="font-asap focus-visible:ring-primary mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black focus-visible:ring-2 sm:text-lg"
             />
 
-            <ErrorMessage
-              name="name"
-              component="span"
-              className="pt-1 text-sm text-red-500"
-            />
+            <span id="name-error" className="pt-1 text-sm text-red-700">
+              <ErrorMessage name="name" />
+            </span>
           </div>
 
           <div className="flex flex-col py-3">
@@ -111,15 +121,16 @@ const ContactForm = () => (
 
             <Field
               type="email"
+              id="email"
               name="email"
-              className="font-asap mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black sm:text-lg"
+              aria-required="true"
+              {...errorProps('email', errors, touched)}
+              className="font-asap focus-visible:ring-primary mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black focus-visible:ring-2 sm:text-lg"
             />
 
-            <ErrorMessage
-              name="email"
-              component="span"
-              className="pt-1 text-sm text-red-500"
-            />
+            <span id="email-error" className="pt-1 text-sm text-red-700">
+              <ErrorMessage name="email" />
+            </span>
           </div>
 
           <div className="flex flex-col py-3">
@@ -129,15 +140,16 @@ const ContactForm = () => (
 
             <Field
               type="text"
+              id="institution"
               name="institution"
-              className="font-asap mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black sm:text-lg"
+              aria-required="true"
+              {...errorProps('institution', errors, touched)}
+              className="font-asap focus-visible:ring-primary mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black focus-visible:ring-2 sm:text-lg"
             />
 
-            <ErrorMessage
-              name="institution"
-              component="span"
-              className="pt-1 text-sm text-red-500"
-            />
+            <span id="institution-error" className="pt-1 text-sm text-red-700">
+              <ErrorMessage name="institution" />
+            </span>
           </div>
 
           <div className="flex flex-col py-3">
@@ -147,16 +159,17 @@ const ContactForm = () => (
 
             <Field
               as="textarea"
+              id="message"
               name="message"
+              aria-required="true"
+              {...errorProps('message', errors, touched)}
               rows="4"
-              className="font-asap mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black sm:text-lg"
+              className="font-asap focus-visible:ring-primary mb-1 w-full rounded border border-gray-300 px-4 py-2 text-base outline-none focus:border-black focus-visible:ring-2 sm:text-lg"
             />
 
-            <ErrorMessage
-              name="message"
-              component="span"
-              className="pt-1 text-sm text-red-500"
-            />
+            <span id="message-error" className="pt-1 text-sm text-red-700">
+              <ErrorMessage name="message" />
+            </span>
           </div>
 
           <div className="flex w-full flex-row items-center justify-center space-x-4 py-5">

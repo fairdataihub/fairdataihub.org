@@ -14,6 +14,8 @@
 
   --color-primary: #cd329f;
   --color-primaryLight: #d75bb2;
+  /* Darker brand pink for small text: keeps 4.5:1 on white and pink tints. */
+  --color-primary-dark: #a3227e;
   --color-accent: #cb128d;
 
   --color-light-accent: #cd329f;
@@ -96,11 +98,28 @@
 
   html {
     overflow-x: hidden;
+    /* Keep focused/anchored elements clear of the fixed navbar. */
+    scroll-padding-top: 7rem;
   }
 
   body {
     @apply font-inter text-base;
     overflow-x: hidden;
+  }
+
+  /* slick-carousel removes the arrow outline; put it back for keyboard users. */
+  .slick-prev:focus-visible,
+  .slick-next:focus-visible {
+    outline: 2px solid #fff !important;
+    outline-offset: 2px;
+  }
+
+  html[data-animations-paused] *,
+  html[data-animations-paused] *::before,
+  html[data-animations-paused] *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
   .marquee-override.marquee-container {

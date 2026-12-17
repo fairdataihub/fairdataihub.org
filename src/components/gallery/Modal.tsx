@@ -18,11 +18,11 @@ export default function Modal({ images }: { images: ImageProps[] }) {
           images.findIndex((img) => img.id === photoId),
         );
 
-  function handleClose() {
+  const handleClose = () => {
     router.push(`/gallery`, undefined, { shallow: true });
-  }
+  };
 
-  function handleSlideChange(slideIndex: number) {
+  const handleSlideChange = (slideIndex: number) => {
     const img = images[slideIndex];
     if (img) {
       router.replace(
@@ -31,22 +31,23 @@ export default function Modal({ images }: { images: ImageProps[] }) {
         { shallow: true },
       );
     }
-  }
+  };
 
   return (
     <Dialog
       static
       open
       onClose={handleClose}
-      className="fixed inset-0 z-[5] flex items-center justify-center"
+      aria-label="Photo viewer"
+      className="fixed inset-0 z-5 flex items-center justify-center"
     >
       <DialogBackdrop
         as={motion.div}
-        className="fixed inset-0 z-[5] bg-black/90"
+        className="fixed inset-0 z-5 bg-black/90"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       />
-      <div className="relative z-[5] h-full w-full">
+      <div className="relative z-5 h-full w-full">
         <Carousel
           images={images}
           index={index}

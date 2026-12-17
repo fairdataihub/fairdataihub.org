@@ -13,10 +13,15 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import markdownToHtml from '@/lib/markdownToHtml';
 
-const authorsJSON = require(`../../assets/data/authors.json`);
-
 import PostBody from '@/components/blog/postBody';
 import Seo from '@/components/seo/seo';
+
+import authorsData from '@/assets/data/authors.json';
+
+const authorsJSON: Record<
+  string,
+  (typeof authorsData)[keyof typeof authorsData]
+> = authorsData;
 
 interface PostProps {
   slug: string;
@@ -52,7 +57,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
     navigator.clipboard
       .writeText(`https://fairdataihub.org/blog/${slug}`)
       .then(() => {
-        toast.success(`Copied to clipboard succesfully.`, {
+        toast.success(`Copied to clipboard successfully.`, {
           position: `bottom-right`,
           autoClose: 5000,
           hideProgressBar: false,
@@ -76,7 +81,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
   };
 
   return (
-    <div className="relative mx-auto mt-20 flex h-full w-full max-w-screen-xl flex-col justify-center sm:flex-row">
+    <div className="relative mx-auto mt-20 flex h-full w-full max-w-7xl flex-col justify-center sm:flex-row">
       <Seo
         templateTitle={`${title} - Blog`}
         templateDescription={subtitle}
@@ -101,9 +106,9 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
         </div>
       </Link>
 
-      <div className="relative mx-auto flex h-full w-full max-w-screen-lg flex-col overflow-hidden px-5 py-5 sm:px-10 sm:py-20">
-        <div className="group relative mb-10 h-full w-full before:absolute before:bottom-0 before:z-10 before:block before:h-full before:w-full before:bg-gradient-to-r before:from-pink-400 before:to-fuchsia-700 before:opacity-60 before:content-['']">
-          <div className="relative h-auto min-h-[200px] w-full sm:min-h-[300px] md:min-h-[450px]">
+      <div className="relative mx-auto flex h-full w-full max-w-5xl flex-col overflow-hidden px-5 py-5 sm:px-10 sm:py-20">
+        <div className="group relative mb-10 h-full w-full before:absolute before:bottom-0 before:z-10 before:block before:h-full before:w-full before:bg-linear-to-r before:from-pink-400 before:to-fuchsia-700 before:opacity-60 before:content-['']">
+          <div className="relative h-auto min-h-50 w-full sm:min-h-75 md:min-h-112.5">
             <Image
               src={heroImage}
               alt={title}
@@ -116,12 +121,12 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
           {imageAuthorLink && (
             <a
               href={imageAuthorLink}
-              aria-label="Image author"
+              aria-label={`Photo by ${imageAuthor}`}
               target="_blank"
               rel="noopener"
-              className="absolute right-1 bottom-1 z-20 flex flex-row justify-center opacity-0 transition-all group-hover:opacity-100"
+              className="absolute right-1 bottom-1 z-20 flex flex-row justify-center opacity-0 transition-all group-hover:opacity-100 focus-visible:opacity-100"
             >
-              <div className="glass-container flex items-center justify-center rounded-md px-1 py-[2px] text-slate-700 transition-all hover:text-black">
+              <div className="glass-container flex items-center justify-center rounded-md px-1 py-0.5 text-slate-700 transition-all hover:text-black">
                 <Icon icon="ic:baseline-photo-camera-front" />
                 {` `}
                 <span className="ml-1 text-xs">{imageAuthor}</span>
@@ -130,14 +135,15 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
           )}
         </div>
         <div className=" ">
-          <Link href={`/category/${category}`} passHref>
-            <h3 className="text-accent mb-2 cursor-pointer text-lg font-bold hover:underline">
-              {category}
-            </h3>
+          <Link
+            href={`/category/${category}`}
+            className="text-accent mb-2 inline-block cursor-pointer text-lg font-bold hover:underline"
+          >
+            {category}
           </Link>
-          <h3 className="mb-3 text-base font-medium text-slate-500">
+          <p className="mb-3 text-base font-medium text-slate-500">
             {dayjs(date).format(`dddd, MMMM D, YYYY`)}
-          </h3>
+          </p>
 
           <hr className="my-4 border-dashed border-slate-200" />
 
@@ -170,7 +176,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
 
                     <a
                       href={`https://twitter.com/${a.social}`}
-                      className="text-accent w-max text-sm font-medium"
+                      className="text-accent inline-flex min-h-6 w-max items-center text-sm font-medium"
                       data-umami-event="Blog Author Social Media"
                       data-umami-eventvalue={a.social}
                       target="_blank"
@@ -198,7 +204,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
               href={`http://twitter.com/share?text=I just read this article and think y'all need to take a look at this&url=https://fairdataihub.org/blog/${slug}&hashtags=FAIRData,OpenScience,OpenSource`}
               target="_blank"
               rel="noopener"
-              className="hover:text-accent mx-2 text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="Twitter"
               aria-label="Share on Twitter"
@@ -209,7 +215,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
               href={`https://www.facebook.com/sharer/sharer.php?u=https://fairdataihub.org/blog/${slug}"`}
               target="_blank"
               rel="noopener"
-              className="hover:text-accent mx-2 text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="Facebook"
               aria-label="Share on Facebook"
@@ -220,7 +226,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
               href={`https://www.linkedin.com/sharing/share-offsite/?url=https://fairdataihub.org/blog/${slug}`}
               target="_blank"
               rel="noopener"
-              className="hover:text-accent mx-2 text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="LinkedIn"
               aria-label="Share on LinkedIn"
@@ -231,15 +237,16 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
                 height="20"
               />
             </a>
-            <div
+            <button
+              type="button"
               onClick={copyLinkToClipboard}
-              className="hover:text-accent mx-2 cursor-pointer text-slate-500 transition-all"
+              className="hover:text-accent mx-2 inline-flex h-6 w-6 cursor-pointer items-center justify-center text-slate-500 transition-all"
               data-umami-event="Share article"
               data-umami-event-type="Copy URL"
-              aria-label="Copy to clipboard"
+              aria-label="Copy link to clipboard"
             >
               <Icon icon="akar-icons:link-chain" width="20" height="20" />
-            </div>
+            </button>
           </div>
 
           <div className="mt-10 mb-10">

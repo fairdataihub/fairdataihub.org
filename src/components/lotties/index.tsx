@@ -1,6 +1,9 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+
+import { useAnimationsEnabled } from '@/lib/motionPreference';
+
 // import Lottie from 'react-lottie-player';
 
 interface LottieProps {
@@ -18,12 +21,14 @@ const LottieAnimation: React.FC<LottieProps> = ({
   width,
   height,
 }) => {
+  const animationsEnabled = useAnimationsEnabled();
+
   return (
-    <div>
+    <div aria-hidden="true">
       <PlayerWithNoSSR
         loop
         animationData={animationData}
-        play
+        play={animationsEnabled}
         style={{ width, height }}
       />
     </div>

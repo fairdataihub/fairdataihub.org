@@ -92,7 +92,7 @@ export default function ProfileModal({
 
   return (
     <Transition show={open} as={Fragment}>
-      <Dialog onClose={onClose} className="relative z-50">
+      <Dialog onClose={onClose} className="relative z-100">
         <TransitionChild
           as={Fragment}
           enter="ease-out duration-200"
@@ -118,7 +118,7 @@ export default function ProfileModal({
               afterLeave={onAfterClose}
             >
               <DialogPanel className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
-                <div className="sticky top-0 z-10 flex items-center justify-end bg-gradient-to-b from-white/90 to-white/60 px-3 py-2 backdrop-blur">
+                <div className="sticky top-0 z-10 flex items-center justify-end bg-linear-to-b from-white/90 to-white/60 px-3 py-2 backdrop-blur">
                   <button
                     onClick={onClose}
                     aria-label="Close"
@@ -131,7 +131,7 @@ export default function ProfileModal({
                 <div className="max-h-[85vh] overflow-y-auto px-5 pb-6 sm:px-8 sm:pb-8">
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-10">
                     <div className="md:col-span-4">
-                      <div className="relative mx-auto aspect-[4/5] w-full overflow-hidden rounded-2xl ring-1 ring-slate-200">
+                      <div className="relative mx-auto aspect-4/5 w-full overflow-hidden rounded-2xl ring-1 ring-slate-200">
                         {profile && (
                           <Image
                             src={profile.image}
@@ -247,7 +247,7 @@ export default function ProfileModal({
                         )}
                       </div>
 
-                      <div className="mt-2 mb-4 h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
+                      <div className="mt-2 mb-4 h-px w-full bg-linear-to-r from-transparent via-slate-200 to-transparent" />
 
                       {/* About */}
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">

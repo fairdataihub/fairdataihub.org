@@ -36,7 +36,7 @@ function getEnabled(): boolean | null {
   return enabledCache;
 }
 
-function setEnabled(next: boolean) {
+export function setSnowEnabled(next: boolean) {
   enabledCache = next;
   try {
     localStorage.setItem(STORAGE_KEY, String(next));
@@ -69,11 +69,10 @@ export function SnowToggle() {
   return (
     <button
       type="button"
-      onClick={() => setEnabled(!enabled)}
-      aria-pressed={enabled}
+      onClick={() => setSnowEnabled(!enabled)}
       aria-label={label}
       title={label}
-      className="group focus-visible:ring-pink flex cursor-pointer items-center gap-1.5 rounded-full border p-1 text-sm text-gray-500 transition outline-none hover:text-pink-600 focus-visible:ring-2"
+      className="group focus-visible:ring-primary flex cursor-pointer items-center gap-1.5 rounded-full border p-1 text-sm text-gray-500 transition outline-none hover:text-pink-600 focus-visible:ring-2"
     >
       <span className="relative flex h-4 w-4 items-center justify-center">
         <Snowflake

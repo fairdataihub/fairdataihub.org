@@ -41,14 +41,14 @@ export default function ProjectHero({
     <section className="relative overflow-hidden pt-15">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-b from-pink-50/80 via-white to-white"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-105 bg-linear-to-b from-pink-50/80 via-white to-white"
       />
 
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-4 -z-10 flex justify-center"
       >
-        <div className="h-[460px] w-[1100px] bg-[radial-gradient(ellipse_at_center,rgba(205,50,159,0.24),rgba(205,50,159,0.08)_45%,transparent_70%)] blur-3xl" />
+        <div className="h-115 w-275 bg-[radial-gradient(ellipse_at_center,rgba(205,50,159,0.24),rgba(205,50,159,0.08)_45%,transparent_70%)] blur-3xl" />
       </div>
 
       <div className="mx-auto flex max-w-screen-2xl flex-col items-center px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-14 md:py-16 lg:gap-20 lg:px-10">
@@ -58,7 +58,7 @@ export default function ProjectHero({
           transition={{ duration: 0.4 }}
           className="order-2 mt-8 flex w-full flex-col items-center text-center md:order-1 md:mt-0 md:max-w-xl md:items-start md:text-left"
         >
-          <span className="bg-primary/10 text-primary inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-[0.18em] uppercase">
+          <span className="bg-primary/10 text-primary-dark inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-[0.18em] uppercase">
             Project
           </span>
 
@@ -81,17 +81,37 @@ export default function ProjectHero({
           {buttons.length > 0 && (
             <div className="mt-6 flex w-full flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start">
               {buttons.map((button, index) => {
+                // Keep the visible text in the name so voice control can match it.
+                const ariaLabel =
+                  button.ariaLabel && `${button.text} (${button.ariaLabel})`;
+                const className = clsx(
+                  `relative inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold transition-all`,
+                  button.disabled
+                    ? `cursor-not-allowed bg-stone-300 text-stone-600`
+                    : `cursor-pointer bg-stone-900 text-white shadow-[0_18px_40px_rgba(0,0,0,0.25)] hover:-translate-y-0.5 hover:ring-2 hover:ring-pink-500 hover:ring-offset-2 hover:ring-offset-pink-100 focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 focus-visible:ring-offset-pink-100 focus-visible:outline-none`,
+                );
+
+                if (button.href && !button.disabled) {
+                  return (
+                    <a
+                      key={index}
+                      href={button.href}
+                      target={button.target}
+                      aria-label={ariaLabel}
+                      rel={button.rel}
+                      className={className}
+                    >
+                      {button.text}
+                    </a>
+                  );
+                }
+
                 const btn = (
                   <button
                     type="button"
                     disabled={button.disabled}
-                    aria-label={button.ariaLabel}
-                    className={clsx(
-                      `relative inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold transition-all`,
-                      button.disabled
-                        ? `cursor-not-allowed bg-stone-300 text-stone-600`
-                        : `bg-stone-900 text-white shadow-[0_18px_40px_rgba(0,0,0,0.25)] hover:-translate-y-0.5 hover:ring-2 hover:ring-pink-500 hover:ring-offset-2 hover:ring-offset-pink-100 focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 focus-visible:ring-offset-pink-100 focus-visible:outline-none`,
-                    )}
+                    aria-label={ariaLabel}
+                    className={className}
                   >
                     {button.text}
                   </button>
@@ -106,20 +126,6 @@ export default function ProjectHero({
                     >
                       <div>{btn}</div>
                     </Tooltip>
-                  );
-                }
-
-                if (button.href) {
-                  return (
-                    <a
-                      key={index}
-                      href={button.href}
-                      target={button.target}
-                      aria-label={button.ariaLabel}
-                      rel={button.rel}
-                    >
-                      {btn}
-                    </a>
                   );
                 }
 
@@ -152,7 +158,7 @@ export default function ProjectHero({
                   width: imageWidth ? `${imageWidth}px` : `auto`,
                   height: imageHeight ? `${imageHeight}px` : `auto`,
                 }}
-                className="h-auto w-auto max-w-full rounded-[32px] object-contain"
+                className="h-auto w-auto max-w-full rounded-4xl object-contain"
               />
             </div>
           </div>

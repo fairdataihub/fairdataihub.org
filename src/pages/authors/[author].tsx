@@ -11,7 +11,12 @@ import wordsCount from 'words-count';
 import BlogListItem from '@/components/blog/BlogListItem';
 import Seo from '@/components/seo/seo';
 
-const authorsJSON = require(`../../assets/data/authors.json`);
+import authorsData from '@/assets/data/authors.json';
+
+const authorsJSON: Record<
+  string,
+  (typeof authorsData)[keyof typeof authorsData]
+> = authorsData;
 
 type BlogList = {
   slug: string;
@@ -96,10 +101,11 @@ const Author: React.FC<BlogProps> = ({ filteredBlogList, authorInfo }) => {
           <div className="via-primary/60 mt-6 h-px w-full bg-linear-to-r from-transparent to-transparent" />
         </motion.header>
 
+        <h2 className="sr-only">Posts</h2>
         <AnimatePresence mode="popLayout">
           <motion.ul layout initial={false} className="list-none space-y-4">
             {filteredBlogList.map(({ slug, frontMatter, timeToRead }, idx) => (
-              <motion.div
+              <motion.li
                 key={slug}
                 layout
                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -132,7 +138,7 @@ const Author: React.FC<BlogProps> = ({ filteredBlogList, authorInfo }) => {
                   category={frontMatter.category}
                   authors={frontMatter.authors}
                 />
-              </motion.div>
+              </motion.li>
             ))}
           </motion.ul>
         </AnimatePresence>

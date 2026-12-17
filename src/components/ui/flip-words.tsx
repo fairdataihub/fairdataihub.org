@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import React, {
   useCallback,
   useEffect,
@@ -9,6 +9,7 @@ import React, {
   useState,
 } from 'react';
 
+import { useAnimationsEnabled } from '@/lib/motionPreference';
 import { cn } from '@/lib/utils';
 
 type FlipWordsProps = {
@@ -24,7 +25,7 @@ export const FlipWords = ({
   className,
   intensity = `subtle`,
 }: FlipWordsProps) => {
-  const prefersReducedMotion = useReducedMotion();
+  const animationsEnabled = useAnimationsEnabled();
   const [current, setCurrent] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -38,7 +39,7 @@ export const FlipWords = ({
 
   // schedule flips, clean up on unmount/change
   useEffect(() => {
-    if (!isAnimating) {
+    if (!isAnimating && animationsEnabled) {
       timerRef.current = window.setTimeout(startAnimation, duration);
     }
     return () => {
@@ -47,11 +48,11 @@ export const FlipWords = ({
         timerRef.current = null;
       }
     };
-  }, [isAnimating, duration, startAnimation]);
+  }, [isAnimating, animationsEnabled, duration, startAnimation]);
 
   // gentler variants
   const variants = useMemo(() => {
-    if (prefersReducedMotion || intensity === `none`) {
+    if (!animationsEnabled || intensity === `none`) {
       return {
         container: {
           initial: { opacity: 1 },
@@ -100,7 +101,7 @@ export const FlipWords = ({
       wordDelay: minimal ? 0.12 : 0.18,
       letterDelay: minimal ? 0.02 : 0.035,
     };
-  }, [prefersReducedMotion, intensity]);
+  }, [animationsEnabled, intensity]);
 
   return (
     <AnimatePresence
@@ -117,7 +118,6 @@ export const FlipWords = ({
           `relative z-10 -mr-2 inline-block pb-2 text-left text-[#D141A6] dark:text-neutral-100`,
           className,
         )}
-        aria-live="polite"
       >
         {currentWord.split(` `).map((w, wi) => (
           <motion.span

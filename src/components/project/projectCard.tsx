@@ -26,8 +26,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={slug}
-      className="group block touch-manipulation focus:outline-none"
-      aria-label={`${title} - open project`}
+      className="group focus-visible:ring-primary block touch-manipulation rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
     >
       <article
         className="relative grid h-full min-h-112 overflow-hidden rounded-xl border border-stone-200 bg-white/90 shadow-sm transition-all duration-300 hover:border-pink-300"
@@ -44,7 +43,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           <div className="relative h-full w-full p-3">
             <Image
               src={image.src}
-              alt={image.alt}
+              alt=""
               fill
               sizes="(min-width: 768px) 33vw, 100vw"
               className={[

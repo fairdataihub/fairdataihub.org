@@ -31,8 +31,7 @@ export default function EventFeatured({
   return (
     <Link
       href={`/events/${slug}`}
-      className="group block"
-      aria-label={`Open event: ${title}`}
+      className="group focus-visible:ring-primary block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
     >
       <article className="mx-auto w-full overflow-hidden rounded-2xl border border-slate-200 bg-white">
         {heroImage ? (
@@ -60,7 +59,7 @@ export default function EventFeatured({
               />
             </span>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {type && (
                 <span className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px]">
                   {type}

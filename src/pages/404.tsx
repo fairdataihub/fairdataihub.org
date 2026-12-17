@@ -1,12 +1,15 @@
 import Link from 'next/link';
 
 import LottieAnimation from '@/components/lotties';
+import Seo from '@/components/seo/seo';
 
 import heroLottie from '../assets/lotties/404.json';
 
 export default function Hero() {
   return (
     <section className="hero">
+      <Seo templateTitle="Page not found" />
+
       <div className="container mx-auto max-w-screen-lg px-6 py-8">
         <div className="flex flex-col items-center justify-center md:flex md:flex-row">
           <div className="mt-6 hidden w-full items-center justify-center p-5 md:flex lg:mt-0 lg:w-1/2 lg:p-2">
@@ -34,13 +37,11 @@ export default function Hero() {
               changed or is temporarily unavailable.
             </p>
 
-            <Link href="/" passHref>
-              <button
-                type="button"
-                className="hover:border-light-accent hover:text-accent my-3 rounded-lg border-2 border-black bg-transparent p-3 text-center text-base font-semibold text-black transition-all"
-              >
-                Go to Homepage
-              </button>
+            <Link
+              href="/"
+              className="hover:border-light-accent hover:text-accent my-3 inline-block rounded-lg border-2 border-black bg-transparent p-3 text-center text-base font-semibold text-black transition-all"
+            >
+              Go to Homepage
             </Link>
           </div>
         </div>

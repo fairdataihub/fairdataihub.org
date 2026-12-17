@@ -58,7 +58,10 @@ export default function Blog({ blogList }: BlogProps) {
           className="mb-8 flex flex-col items-start gap-2 sm:mb-10 sm:justify-between"
         >
           <div className="flex flex-col">
-            <h1
+            <h1 className="sr-only">
+              Learn New Tools, Guides, FAIR Practices, Updates
+            </h1>
+            <p
               className="text-4xl font-black tracking-tight text-pretty text-stone-900 sm:text-5xl dark:text-stone-100"
               aria-hidden="true"
             >
@@ -70,11 +73,8 @@ export default function Blog({ blogList }: BlogProps) {
                 pauseDelay={2000}
                 loop
               />
-            </h1>
+            </p>
 
-            <h1 className="sr-only">
-              Learn New Tools, Guides, FAIR Practices, Updates
-            </h1>
             <p className="font-asap max-w-2xl text-lg text-stone-700 dark:text-stone-300">
               Updates, implementation guides, and FAIR practices from our team.
             </p>
@@ -87,7 +87,7 @@ export default function Blog({ blogList }: BlogProps) {
             <div className="mt-2 ml-2 inline-flex flex-wrap items-center gap-2">
               <a
                 href="/blog/rss.xml"
-                className="text-primary bg-accent/20 items border-center duration p relative inline-flex gap-1 rounded-md border px-1 text-sm font-semibold transition-colors"
+                className="text-primary-dark bg-accent/20 items border-center duration p relative inline-flex gap-1 rounded-md border px-1 text-sm font-semibold transition-colors"
               >
                 <span className="relative z-20 inline-flex items-center gap-1">
                   RSS Feed
@@ -97,7 +97,7 @@ export default function Blog({ blogList }: BlogProps) {
 
               <a
                 href="/blog/atom.xml"
-                className="text-primary bg-accent/20 items border-center duration p relative inline-flex gap-1 rounded-md border px-1 text-sm font-semibold transition-colors"
+                className="text-primary-dark bg-accent/20 items border-center duration p relative inline-flex gap-1 rounded-md border px-1 text-sm font-semibold transition-colors"
               >
                 <span className="relative z-20 inline-flex items-center gap-1">
                   Atom Feed
@@ -149,7 +149,7 @@ export default function Blog({ blogList }: BlogProps) {
         <AnimatePresence mode="popLayout">
           <motion.ul layout initial={false} className="list-none space-y-4">
             {rest.map(({ slug, frontMatter, timeToRead }, idx) => (
-              <motion.div
+              <motion.li
                 key={slug}
                 layout
                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -182,7 +182,7 @@ export default function Blog({ blogList }: BlogProps) {
                   category={frontMatter.category}
                   authors={frontMatter.authors}
                 />
-              </motion.div>
+              </motion.li>
             ))}
           </motion.ul>
         </AnimatePresence>

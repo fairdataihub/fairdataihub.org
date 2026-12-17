@@ -19,6 +19,19 @@ type CarouselProps = {
   onSlideChange?: (index: number) => void;
 };
 
+// react-slick passes extra props to custom arrows; only these reach the DOM.
+function SlickArrow({ className, style, onClick, label }) {
+  return (
+    <button
+      type="button"
+      className={className}
+      style={style}
+      onClick={onClick}
+      aria-label={label}
+    />
+  );
+}
+
 export default function Carousel({
   images,
   index,
@@ -51,13 +64,13 @@ export default function Carousel({
     }
   }, [index, nav1]);
 
-  function closeModal() {
+  const closeModal = () => {
     if (onClose) {
       onClose();
     } else {
       router.push(`/gallery`);
     }
-  }
+  };
 
   useKeypress([`Escape`, `ArrowLeft`, `ArrowRight`], (event) => {
     if (event.key === `Escape`) {
@@ -88,6 +101,8 @@ export default function Carousel({
       }
     },
     arrows: true,
+    prevArrow: <SlickArrow label="Previous photo" />,
+    nextArrow: <SlickArrow label="Next photo" />,
     fade: true,
   };
 
@@ -102,6 +117,8 @@ export default function Carousel({
     swipeToSlide: true,
     focusOnSelect: true,
     arrows: true,
+    prevArrow: <SlickArrow label="Previous thumbnail" />,
+    nextArrow: <SlickArrow label="Next thumbnail" />,
     centerMode: images.length > 10,
     centerPadding: `8px`,
     responsive: [
@@ -124,12 +141,12 @@ export default function Carousel({
 
   return (
     <div className="relative">
-      <div className="fixed inset-0 z-[5] flex flex-col bg-black pt-20">
-        <button
-          type="button"
+      <div className="fixed inset-0 z-5 flex flex-col bg-black pt-20">
+        {/* Mouse-only backdrop; keyboard users have Escape and the Close button */}
+        <div
           className="absolute inset-0 z-0 cursor-default"
           onClick={closeModal}
-          aria-label="Close"
+          aria-hidden="true"
         />
         <div className="relative z-20 flex min-h-0 flex-1 flex-col items-center justify-center px-4 pt-20 pb-4">
           <Slider
@@ -190,7 +207,8 @@ export default function Carousel({
               className="rounded-full bg-black/50 p-2 text-white/75 backdrop-blur-lg transition hover:bg-black/75 hover:text-white"
               target="_blank"
               rel="noreferrer"
-              title="Open fullsize version"
+              aria-label="Open full-size version"
+              title="Open full-size version"
             >
               <Icon icon="mdi:open-in-new" className="h-5 w-5" />
             </a>
@@ -206,7 +224,8 @@ export default function Carousel({
                 );
               }}
               className="rounded-full bg-black/50 p-2 text-white/75 backdrop-blur-lg transition hover:bg-black/75 hover:text-white"
-              title="Download fullsize version"
+              aria-label="Download full-size version"
+              title="Download full-size version"
             >
               <Icon icon="mdi:download" className="h-5 w-5" />
             </button>
@@ -232,7 +251,7 @@ export default function Carousel({
                   const thumbUrl = `${CDN_BASE}/${img.folder}/${img.name}`;
                   return (
                     <div key={img.id} className="px-1">
-                      <div className="aspect-[3/2] overflow-hidden rounded-md text-white">
+                      <div className="aspect-3/2 overflow-hidden rounded-md text-white">
                         <Image
                           src={thumbUrl}
                           alt=""

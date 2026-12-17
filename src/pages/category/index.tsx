@@ -22,18 +22,21 @@ const Categories: React.FC<FuncProps> = ({ categoriesList }) => {
         <h1 className="mb-2 text-left text-4xl font-bold sm:text-4xl">
           Category
         </h1>
-        <h2>All topics published by the FAIR Data Innovations Hub</h2>
+        <p>All topics published by the FAIR Data Innovations Hub</p>
       </div>
 
       <div className="mb-2 flex w-full flex-col px-2 py-3 md:px-7 md:py-5">
         <ul className="flex flex-col">
           {categoriesList.map((category) => {
             return (
-              <Link href={`/category/${category}`} key={category}>
-                <li className="text-url my-2 w-max cursor-pointer text-xl font-semibold hover:underline">
+              <li key={category} className="my-2">
+                <Link
+                  href={`/category/${category}`}
+                  className="text-url cursor-pointer text-xl font-semibold hover:underline"
+                >
                   {category}
-                </li>
-              </Link>
+                </Link>
+              </li>
             );
           })}
         </ul>
