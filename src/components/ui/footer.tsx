@@ -256,7 +256,7 @@ export default function Footer() {
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
-                    href="/actionable-fair4rs"
+                    href="/fair-biors"
                   >
                     Actionable FAIR4RS
                   </Link>
