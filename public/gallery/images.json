@@ -1149,5 +1149,22 @@
       "open-house"
     ],
     "description": "2026 Bridge2AI All Hands Meeting and Open House"
+  },
+  {
+    "event": "CalMI2 Monthly Dinner",
+    "folder": "2026-10-29 - CalMI2 monthly dinner",
+    "date": "2026-10-29",
+    "images": [
+      {
+        "name": "IMG_0313.jpeg",
+        "alt": "CalMI2 monthly dinner",
+        "id": "VVvcs"
+      }
+    ],
+    "tags": [
+      "dinner",
+      "calmi2"
+    ],
+    "description": "CalMI2 monthly dinner"
   }
 ]
