@@ -82,6 +82,7 @@ export default function Footer() {
                     stroke="none"
                     d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
                   ></path>
+
                   <circle cx="4" cy="4" r="2" stroke="none"></circle>
                 </svg>
               </Link>
@@ -138,17 +139,20 @@ export default function Footer() {
               <h2 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 Company
               </h2>
+
               <ul className="space-y-2">
                 <li className="footer-item">
                   <Link className="transition hover:text-pink-600" href="/team">
                     About
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link className="transition hover:text-pink-600" href="/blog">
                     Blog
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -157,6 +161,7 @@ export default function Footer() {
                     Careers
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -172,6 +177,7 @@ export default function Footer() {
               <h2 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 Legal
               </h2>
+
               <ul className="space-y-2">
                 <li className="footer-item">
                   <Link
@@ -181,6 +187,7 @@ export default function Footer() {
                     Terms of Use
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -189,6 +196,7 @@ export default function Footer() {
                     Privacy Policy
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -204,6 +212,7 @@ export default function Footer() {
               <h2 className="footer-header mb-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 Projects
               </h2>
+
               <ul className="space-y-2">
                 <li className="footer-item">
                   <Link
@@ -213,6 +222,7 @@ export default function Footer() {
                     SODA for SPARC
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -221,6 +231,7 @@ export default function Footer() {
                     AI-READI
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -229,6 +240,7 @@ export default function Footer() {
                     Eye ACT
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -237,6 +249,7 @@ export default function Footer() {
                     Codefair
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -245,6 +258,7 @@ export default function Footer() {
                     Posters.science
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -253,6 +267,7 @@ export default function Footer() {
                     DMP Chef
                   </Link>
                 </li>
+
                 <li className="footer-item">
                   <Link
                     className="transition hover:text-pink-600"
@@ -274,6 +289,7 @@ export default function Footer() {
 
           <div className="flex items-center gap-3">
             <MotionToggle />
+
             <SnowToggle />
           </div>
         </div>

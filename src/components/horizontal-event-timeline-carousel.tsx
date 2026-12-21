@@ -6,14 +6,7 @@ import {
   useMotionValue,
   useTransform,
 } from 'framer-motion';
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useId, useMemo, useRef, useState } from 'react';
 
 import { useAnimationsEnabled } from '@/lib/motionPreference';
 
@@ -51,7 +44,6 @@ type TimelineSlideProps = {
   regionId: string;
   prefersReducedMotion: boolean;
   panAccumRef: React.MutableRefObject<number>;
-  bodyRefs: React.MutableRefObject<Array<HTMLDivElement | null>>;
   goTo: (idx: number) => void;
   snapToNearest: () => void;
 };
@@ -66,7 +58,6 @@ function TimelineSlide({
   regionId,
   prefersReducedMotion,
   panAccumRef,
-  bodyRefs,
   goTo,
   snapToNearest,
 }: TimelineSlideProps) {
@@ -132,6 +123,7 @@ function TimelineSlide({
               <h3 className="text-primary-dark flex min-h-14 items-end justify-center text-lg font-bold">
                 {item.title}
               </h3>
+
               <p className="mt-1 text-xs font-medium text-slate-600">
                 {item.longDate}
               </p>
@@ -141,9 +133,6 @@ function TimelineSlide({
 
             {/* body */}
             <div
-              ref={(el) => {
-                bodyRefs.current[index] = el;
-              }}
               className="px-6 pt-4 pb-6 text-sm leading-relaxed text-slate-700"
               onPointerDown={(e) => e.stopPropagation()}
               inert={!isActive}
@@ -178,7 +167,6 @@ export default function HorizontalTimeline({
 
   const xMv = useMotionValue(0);
 
-  const bodyRefs = useRef<Array<HTMLDivElement | null>>([]);
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
 
   const targetForIndex = useCallback(
@@ -210,12 +198,6 @@ export default function HorizontalTimeline({
   const next = () => goTo(active + 1);
 
   const panAccumRef = useRef(0);
-
-  const [_status, setStatus] = useState(``);
-  useEffect(() => {
-    const item = items[active];
-    setStatus(`${item.longDate} – Slide ${active + 1} of ${items.length}`);
-  }, [active, items]);
 
   // keyboard handlers for dots
   const onTabsKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -249,6 +231,7 @@ export default function HorizontalTimeline({
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
             {title}
           </h2>
+
           {description && (
             <p className="font-asap mt-3 max-w-2xl text-sm text-stone-700 sm:text-base lg:mt-4">
               {description}
@@ -273,6 +256,7 @@ export default function HorizontalTimeline({
                 <Icon icon="mdi:chevron-left" className="h-6 w-6" aria-hidden />
               </button>
             </div>
+
             <div className="pointer-events-none absolute inset-y-0 right-0 z-999 hidden items-center md:flex">
               <button
                 className="pointer-events-auto mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white shadow-md ring-offset-2 transition outline-none hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-black/70"
@@ -304,7 +288,6 @@ export default function HorizontalTimeline({
                     regionId={regionId}
                     prefersReducedMotion={prefersReducedMotion}
                     panAccumRef={panAccumRef}
-                    bodyRefs={bodyRefs}
                     goTo={goTo}
                     snapToNearest={snapToNearest}
                   />
@@ -313,6 +296,7 @@ export default function HorizontalTimeline({
             </div>
 
             <div className="pointer-events-none absolute inset-y-0 left-0 z-100 w-16 bg-linear-to-r from-white via-white/70 to-transparent sm:w-24 lg:w-32" />
+
             <div className="pointer-events-none absolute inset-y-0 right-0 z-100 w-16 bg-linear-to-l from-white via-white/70 to-transparent sm:w-24 lg:w-32" />
           </div>
 

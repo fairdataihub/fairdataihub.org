@@ -92,6 +92,7 @@ export default function CookiePolicy() {
                 Google Chrome
               </a>
             </li>
+
             <li>
               <a
                 href="https://support.mozilla.org/en-US/kb/enable-and-disable-cookies-website-preferences"
@@ -102,6 +103,7 @@ export default function CookiePolicy() {
                 Mozilla Firefox
               </a>
             </li>
+
             <li>
               <a
                 href="https://support.apple.com/en-gb/guide/safari/sfri11471/mac"
@@ -112,6 +114,7 @@ export default function CookiePolicy() {
                 Apple Safari
               </a>
             </li>
+
             <li>
               <a
                 href="https://support.microsoft.com/sr-latn-rs/help/4468242/microsoft-edge-browsing-data-and-privacy-microsoft-privacy"
@@ -122,6 +125,7 @@ export default function CookiePolicy() {
                 Microsoft Edge
               </a>
             </li>
+
             <li>
               <a
                 href="https://support.microsoft.com/en-gb/help/17442/windows-internet-explorer-delete-manage-cookies"
@@ -132,6 +136,7 @@ export default function CookiePolicy() {
                 Microsoft Internet Explorer
               </a>
             </li>
+
             <li>
               <a
                 href="https://help.opera.com/en/latest/web-preferences/#cookies"
@@ -229,6 +234,7 @@ export default function CookiePolicy() {
 
         <p className="content">
           <strong> Contact form: </strong>
+
           <Link href="/contact-us" passHref>
             <span className="text-url cursor-pointer text-base">
               https://fairdataihub.org/contact-us
@@ -238,6 +244,7 @@ export default function CookiePolicy() {
 
         <p className="content">
           <strong> Email: </strong>
+
           <a href="mailto:info@fairdataihub.org" className="text-url text-base">
             info@fairdataihub.org
           </a>

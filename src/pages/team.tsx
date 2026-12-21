@@ -1,7 +1,7 @@
 // pages/team.tsx
 import { motion } from 'framer-motion';
 import { InferGetStaticPropsType } from 'next';
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 import Seo from '@/components/seo/seo';
 import ProfileModal from '@/components/team/ProfileModal';
@@ -13,6 +13,20 @@ import INTERNS_JSON from '@/public/team/interns.json';
 import SUPPORT_JSON from '@/public/team/support.json';
 import TEAM_JSON from '@/public/team/team.json';
 import { safeLqip, safeProbe } from '@/utils/imageFetch';
+
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener(`hashchange`, onChange);
+  return () => window.removeEventListener(`hashchange`, onChange);
+}
+
+// The profile id in the URL hash; empty during SSR and hydration.
+function useLocationHash() {
+  return useSyncExternalStore(
+    subscribeToHash,
+    () => window.location.hash.slice(1),
+    () => ``,
+  );
+}
 
 export default function TeamPage({
   TeamMembers,
@@ -27,18 +41,20 @@ export default function TeamPage({
     setOpen(true);
   };
 
-  useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    if (!hash) return;
-    const allProfiles: CardProfile[] = [
+  // Open the profile named in the hash (a deep link such as /team#jane-doe).
+  // Adjusting state during render avoids the extra pass an effect would cost.
+  const hash = useLocationHash();
+  const [handledHash, setHandledHash] = useState(``);
+  if (hash !== handledHash) {
+    setHandledHash(hash);
+    const matched = [
       ...TeamMembers,
       ...currentInterns,
       ...pastInterns,
       ...(SUPPORT_JSON as CardProfile[]),
-    ];
-    const matched = allProfiles.find((p) => p.id === hash);
+    ].find((p: CardProfile) => p.id === hash);
     if (matched) openProfile(matched);
-  }, [TeamMembers, currentInterns, pastInterns]);
+  }
   const closeProfile = () => setOpen(false);
   const clearSelected = () => setSelected(null);
 
@@ -66,6 +82,7 @@ export default function TeamPage({
             <h1 className="text-4xl font-black tracking-tight text-pretty text-stone-900 sm:text-5xl dark:text-stone-100">
               <span>About Us</span>
             </h1>
+
             <p className="font-asap text-lg text-stone-700 dark:text-stone-300">
               FAIR Data Innovations Hub is a division of the California Medical
               Innovations Institute (CalMI2), a non profit biomedical research
@@ -88,6 +105,7 @@ export default function TeamPage({
             <div className="from-primary/10 via-primary/50 to-primary h-px flex-1 rounded-lg bg-gradient-to-l" />
           </div>
         </div>
+
         <motion.div
           layout
           className="mx-auto grid max-w-screen-xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -111,6 +129,7 @@ export default function TeamPage({
                 <div className="from-primary/10 via-primary/50 to-primary h-px flex-1 rounded-lg bg-gradient-to-l" />
               </div>
             </div>
+
             <motion.div
               layout
               className="mx-auto grid max-w-screen-xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -134,6 +153,7 @@ export default function TeamPage({
 
               <div className="from-primary/10 via-primary/50 to-primary h-px flex-1 rounded-lg bg-gradient-to-l" />
             </div>
+
             <motion.div
               layout
               className="mx-auto grid max-w-screen-xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -157,6 +177,7 @@ export default function TeamPage({
 
               <div className="from-primary/10 via-primary/50 to-primary h-px flex-1 rounded-lg bg-gradient-to-l" />
             </div>
+
             <motion.div
               layout
               className="mx-auto grid max-w-screen-xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"

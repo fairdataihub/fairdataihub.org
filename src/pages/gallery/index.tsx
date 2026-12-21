@@ -49,6 +49,7 @@ const Gallery: NextPage<Props> = ({ images }) => {
           <div className="relative">
             <div className="mb-10 w-full">
               <h1 className="py-2 text-4xl font-black">Photo Gallery</h1>
+
               <p className="font-asap text-xl text-black sm:text-lg">
                 If you would like a photo removed, please send us a message with
                 the link of the photo through our{` `}
@@ -80,6 +81,7 @@ const Gallery: NextPage<Props> = ({ images }) => {
                     <div className="from-primary/10 via-primary/50 to-primary h-px flex-1 rounded-lg bg-gradient-to-l" />
                   </div>
                 </div>
+
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                   {buckets.map((col, colIdx) => (
                     <div
@@ -159,6 +161,7 @@ const Gallery: NextPage<Props> = ({ images }) => {
                                         })()
                                       : null}
                                   </p>
+
                                   <p className="line-clamp-2 text-sm font-semibold text-white">
                                     {description || alt || ` `}
                                   </p>

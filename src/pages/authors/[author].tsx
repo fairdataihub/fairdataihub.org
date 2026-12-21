@@ -86,6 +86,7 @@ const Author: React.FC<BlogProps> = ({ filteredBlogList, authorInfo }) => {
                 {filteredBlogList.length === 1 ? `post` : `posts`} by{` `}
                 {authorInfo.name}
               </h1>
+
               <Link
                 href={authorInfo.href}
                 passHref
@@ -102,6 +103,7 @@ const Author: React.FC<BlogProps> = ({ filteredBlogList, authorInfo }) => {
         </motion.header>
 
         <h2 className="sr-only">Posts</h2>
+
         <AnimatePresence mode="popLayout">
           <motion.ul layout initial={false} className="list-none space-y-4">
             {filteredBlogList.map(({ slug, frontMatter, timeToRead }, idx) => (

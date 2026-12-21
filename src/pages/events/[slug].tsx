@@ -113,18 +113,22 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             >
               <div className="glass-container flex items-center justify-center rounded-md px-1 py-0.5 text-slate-700 transition-all hover:text-black">
                 <Icon icon="ic:baseline-photo-camera-front" />
+
                 {` `}
+
                 <span className="ml-1 text-xs">{imageAuthor}</span>
               </div>
             </a>
           )}
         </div>
+
         <div className=" ">
           <div className="my-2 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="me-2 rounded bg-purple-100 px-2.5 py-0.5 text-sm font-medium text-purple-800">
                 {type}
               </span>
+
               <span className="me-2 rounded bg-pink-100 px-2.5 py-0.5 text-sm font-medium text-pink-800">
                 {location}
               </span>
@@ -154,6 +158,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             <span className="mr-2 text-base text-slate-600">
               Share this article:{` `}
             </span>
+
             <a
               href={`http://twitter.com/share?text=I just read this article and think y'all need to take a look at this&url=https://fairdataihub.org/events/${slug}&hashtags=FAIRData,OpenScience,OpenSource`}
               target="_blank"
@@ -165,6 +170,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             >
               <Icon icon="akar-icons:twitter-fill" width="20" height="20" />
             </a>
+
             <a
               href={`https://www.facebook.com/sharer/sharer.php?u=https://fairdataihub.org/events/${slug}"`}
               target="_blank"
@@ -176,6 +182,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             >
               <Icon icon="akar-icons:facebook-fill" width="20" height="20" />
             </a>
+
             <a
               href={`https://www.linkedin.com/sharing/share-offsite/?url=https://fairdataihub.org/events/${slug}`}
               target="_blank"
@@ -191,6 +198,7 @@ const EventPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
                 height="20"
               />
             </a>
+
             <button
               type="button"
               onClick={copyLinkToClipboard}

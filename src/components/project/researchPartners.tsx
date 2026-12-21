@@ -30,6 +30,7 @@ const ResearchPartners: React.FC<ResearchPartnersProps> = ({
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
           Research partners
         </h2>
+
         {description && (
           <p className="font-asap mt-3 text-sm text-stone-700 sm:text-base lg:mt-4">
             {description}

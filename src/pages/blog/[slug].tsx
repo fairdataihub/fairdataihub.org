@@ -128,12 +128,15 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             >
               <div className="glass-container flex items-center justify-center rounded-md px-1 py-0.5 text-slate-700 transition-all hover:text-black">
                 <Icon icon="ic:baseline-photo-camera-front" />
+
                 {` `}
+
                 <span className="ml-1 text-xs">{imageAuthor}</span>
               </div>
             </a>
           )}
         </div>
+
         <div className=" ">
           <Link
             href={`/category/${category}`}
@@ -141,6 +144,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
           >
             {category}
           </Link>
+
           <p className="mb-3 text-base font-medium text-slate-500">
             {dayjs(date).format(`dddd, MMMM D, YYYY`)}
           </p>
@@ -200,6 +204,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             <span className="mr-2 text-base text-slate-600">
               Share this article:{` `}
             </span>
+
             <a
               href={`http://twitter.com/share?text=I just read this article and think y'all need to take a look at this&url=https://fairdataihub.org/blog/${slug}&hashtags=FAIRData,OpenScience,OpenSource`}
               target="_blank"
@@ -211,6 +216,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             >
               <Icon icon="akar-icons:twitter-fill" width="20" height="20" />
             </a>
+
             <a
               href={`https://www.facebook.com/sharer/sharer.php?u=https://fairdataihub.org/blog/${slug}"`}
               target="_blank"
@@ -222,6 +228,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
             >
               <Icon icon="akar-icons:facebook-fill" width="20" height="20" />
             </a>
+
             <a
               href={`https://www.linkedin.com/sharing/share-offsite/?url=https://fairdataihub.org/blog/${slug}`}
               target="_blank"
@@ -237,6 +244,7 @@ const BlogPost: React.FC<PostProps> = ({ slug, frontMatter, postContent }) => {
                 height="20"
               />
             </a>
+
             <button
               type="button"
               onClick={copyLinkToClipboard}

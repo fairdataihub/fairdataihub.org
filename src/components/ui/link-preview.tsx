@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { encode } from 'qss';
 import React from 'react';
 
+import { useIsClient } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 
 type LinkPreviewProps = {
@@ -20,8 +21,7 @@ type LinkPreviewProps = {
   height?: number;
   side?: 'top' | 'right' | 'bottom' | 'left';
 } & (
-  | { isStatic: true; imageSrc: string }
-  | { isStatic?: false; imageSrc?: never }
+  { isStatic: true; imageSrc: string } | { isStatic?: false; imageSrc?: never }
 );
 
 export const LinkPreview = ({
@@ -54,11 +54,7 @@ export const LinkPreview = ({
 
   const [isOpen, setOpen] = React.useState(false);
 
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useIsClient();
 
   const springConfig = { stiffness: 100, damping: 15 };
   const x = useMotionValue(0);

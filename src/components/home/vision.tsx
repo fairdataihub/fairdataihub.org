@@ -7,6 +7,7 @@ export default function Vision() {
         <p className="my-2 text-4xl font-extrabold tracking-tight sm:text-4xl">
           Our Vision
         </p>
+
         <p className="font-asap max-w-2xl text-xl text-black sm:text-xl lg:mx-auto">
           Only with tools that support and assist researchers we will achieve a
           widespread adoption of FAIR data practices.
@@ -24,10 +25,12 @@ export default function Vision() {
                   height={24}
                 />
               </div>
+
               <p className="ml-16 text-xl font-medium sm:text-lg">
                 What are the FAIR Data Principles?
               </p>
             </dt>
+
             <dd className="font-asap mt-2 ml-16 text-lg text-black sm:text-base md:mt-0">
               <div>
                 The FAIR Data Principles are a set of guidelines for curating
@@ -62,6 +65,7 @@ export default function Vision() {
               </div>
             </dd>
           </div>
+
           <div className="relative">
             <dt>
               <div className="bg-light-vision absolute flex h-12 w-12 items-center justify-center rounded-md text-white">
@@ -71,10 +75,12 @@ export default function Vision() {
                   height={24}
                 />
               </div>
+
               <p className="ml-16 text-xl font-medium sm:text-lg">
                 Why are FAIR data practices important?
               </p>
             </dt>
+
             <dd className="font-asap mt-2 ml-16 text-lg text-black sm:text-base md:mt-0">
               <div>
                 FAIR data practices are crucial for ensuring reproducibility of
@@ -84,15 +90,18 @@ export default function Vision() {
               </div>
             </dd>
           </div>
+
           <div className="relative">
             <dt>
               <div className="bg-light-vision absolute flex h-12 w-12 items-center justify-center rounded-md text-white">
                 <Icon icon="mdi:account-hard-hat" width={24} height={24} />
               </div>
+
               <p className="ml-16 text-xl font-medium sm:text-lg">
                 What are the challenges?
               </p>
             </dt>
+
             <dd className="font-asap mt-2 ml-16 text-lg text-black sm:text-base md:mt-0">
               <div>
                 Despite effort from funding agencies, industry, and researchers,
@@ -102,6 +111,7 @@ export default function Vision() {
               </div>
             </dd>
           </div>
+
           <div className="relative">
             <dt>
               <div className="bg-light-vision absolute flex h-12 w-12 items-center justify-center rounded-md text-white">
@@ -111,10 +121,12 @@ export default function Vision() {
                   height={24}
                 />
               </div>
+
               <p className="ml-16 text-xl font-medium sm:text-lg">
                 What do we do?
               </p>
             </dt>
+
             <dd className="font-asap mt-2 ml-16 text-lg text-black sm:text-base md:mt-0">
               <div>
                 We develop open source tools that enhance and streamline FAIR

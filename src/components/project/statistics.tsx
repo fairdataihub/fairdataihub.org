@@ -90,6 +90,7 @@ const ProjectStatistics: React.FC<StatisticsProps> = ({
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
           {title}
         </h2>
+
         {subtitle && (
           <p className="font-asap mt-3 max-w-2xl text-sm text-stone-700 sm:text-base lg:mt-4">
             {subtitle}
@@ -117,11 +118,13 @@ const ProjectStatistics: React.FC<StatisticsProps> = ({
                   >
                     0
                   </span>
+
                   {metric.suffix && (
                     <span className="font-lato text-3xl text-stone-900 sm:text-4xl md:text-5xl">
                       {metric.suffix}
                     </span>
                   )}
+
                   {metric.unit && (
                     <span className="ml-1 text-2xl sm:text-3xl">
                       {metric.unit}

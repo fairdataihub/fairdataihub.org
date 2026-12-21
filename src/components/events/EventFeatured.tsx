@@ -44,6 +44,7 @@ export default function EventFeatured({
               sizes="(max-width: 640px) 100vw, (max-width: 1280px) 80vw, 1200px"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
+
             <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/10 via-black/0 to-black/0" />
           </div>
         ) : (
@@ -65,6 +66,7 @@ export default function EventFeatured({
                   {type}
                 </span>
               )}
+
               {location && (
                 <span className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px]">
                   {location}

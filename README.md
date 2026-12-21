@@ -39,11 +39,9 @@ We recommend to look at the [documentation](https://nextjs.org/docs/getting-star
 
 ### Directory Structure
 
-- [`.github`](.github) — GitHub configuration including the CI workflow.<br>
-- [`.husky`](.husky) — Husky configuration and hooks.<br>
+- [`.github`](.github) — GitHub configuration, including the S3 backup workflow.<br>
 - [`public`](./public) — Static assets such as robots.txt, images, and favicon.<br>
 - [`src`](./src) — Application source code, including pages, components, styles.
-- [`cypress`](./cypress) — End-to-end tests.
 
 ### Scripts
 
@@ -53,8 +51,6 @@ We recommend to look at the [documentation](https://nextjs.org/docs/getting-star
 - `pnpm type-check` — Validate code using TypeScript compiler.
 - `pnpm lint` — Runs ESLint for all files in the `src` directory.
 - `pnpm format` — Runs Prettier for all files in the `src` directory.
-- `pnpm cypress:run` — Runs Cypress tests in headless mode.
-- `pnpm cypress:open` — Opens Cypress in interactive mode.
 
 ### Path Mapping
 

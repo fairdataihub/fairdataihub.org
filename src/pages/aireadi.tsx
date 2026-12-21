@@ -198,6 +198,7 @@ const Aireadi: React.FC<PublicationsItemList> = ({ publications }) => {
           },
         ]}
       />
+
       <PublicationsList
         publications={publications}
         impactProjects={`aireadi`}

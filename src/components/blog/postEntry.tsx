@@ -65,7 +65,9 @@ export default function PostCard({
           >
             {dayjs(date).format(`MMMM D, YYYY`)}
           </time>
+
           <span className="mx-1 text-slate-300 select-none">•</span>
+
           <span className="whitespace-nowrap">{timeToRead} min read</span>
 
           {category ? (
@@ -73,6 +75,7 @@ export default function PostCard({
               <span className="mx-1 hidden text-slate-300 select-none sm:inline">
                 •
               </span>
+
               <Link
                 href={`/category/${category}`}
                 className="inline-flex items-center rounded-full border border-slate-300 px-2 py-0.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
@@ -119,6 +122,7 @@ export default function PostCard({
             className="group-hover:text-primary focus-visible:ring-primary inline-flex items-center text-sm font-medium underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2"
           >
             <span>Read more</span>
+
             <Icon
               icon="solar:arrow-right-broken"
               className="ml-1 inline-block h-4 w-4"

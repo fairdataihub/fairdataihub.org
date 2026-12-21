@@ -49,11 +49,15 @@ export default function Home() {
                 </div>
 
                 <div className="absolute -top-4 left-1/2 z-10 h-0.5 w-[75%] -translate-x-1/2 bg-linear-to-r from-transparent via-pink-400 to-transparent blur-sm md:top-0" />
+
                 <div className="absolute -top-4 left-1/2 z-10 h-px w-[75%] -translate-x-1/2 bg-linear-to-r from-transparent via-pink-400 to-transparent md:top-0" />
+
                 <div className="absolute -top-4 left-1/2 z-10 h-1.25 w-[28%] -translate-x-1/2 bg-linear-to-r from-transparent via-pink-400 to-transparent blur-sm md:top-0" />
+
                 <div className="absolute -top-4 left-1/2 z-10 h-px w-[28%] -translate-x-1/2 bg-linear-to-r from-transparent via-pink-400 to-transparent md:top-0" />
 
                 <div className="absolute inset-0 z-10 mt-4 h-full w-full bg-transparent mask-[radial-gradient(350px_200px_at_top,transparent_20%,white)] md:mt-0" />
+
                 <div className="absolute -inset-6 z-20 flex items-end justify-center px-4 sm:inset-0">
                   <p className="mb-1 w-full max-w-2xl text-center text-xl font-medium text-black sm:text-base md:text-lg lg:text-xl">
                     We develop open source tools, standards, and guidelines that
@@ -212,6 +216,7 @@ export default function Home() {
           <h2 className="mb-10 w-full text-center text-4xl font-extrabold text-stone-900 sm:text-4xl">
             Our solutions are making a difference worldwide
           </h2>
+
           <div className="mx-auto flex max-w-3xl items-center justify-center">
             <div className="font-asap pt-8">
               <p className="mb-4 max-w-md text-center text-xl md:text-left">
@@ -266,6 +271,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+
         <div
           className="absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
           aria-hidden="true"
@@ -316,6 +322,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+
         <div
           className="absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
           aria-hidden="true"

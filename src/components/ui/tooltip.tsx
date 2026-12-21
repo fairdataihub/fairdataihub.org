@@ -19,13 +19,16 @@ const Tooltip: React.FC<TooltipProps> = ({
   return (
     <div className="group relative flex flex-col items-center">
       {children}
+
       <div className={containerClass}>
         {placement === `bottom` && (
           <div className="-mb-2 h-3 w-3 rotate-45 bg-black"></div>
         )}
+
         <span className="relative z-10 rounded-md bg-black p-4 text-xs leading-none whitespace-nowrap text-white shadow-lg">
           {tooltipContent}
         </span>
+
         {placement === `top` && (
           <div className="-mt-2 h-3 w-3 rotate-45 bg-black"></div>
         )}

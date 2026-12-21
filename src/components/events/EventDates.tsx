@@ -25,17 +25,21 @@ const EventDates: React.FC<EventDateItemProps> = ({
       <time dateTime={start.format(machineFormat)}>
         {start.format(displayFormat)}
       </time>
+
       {!isSameDay && (
         <>
           {` to `}
+
           <time dateTime={end.format(machineFormat)}>
             {end.format(displayFormat)}
           </time>
         </>
       )}
+
       {isSameDay && !short && (
         <>
           {` to `}
+
           <time dateTime={end.format(`YYYY-MM-DDTHH:mm`)}>
             {end.format(`hh:mm a`)}
           </time>

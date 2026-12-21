@@ -1,12 +1,12 @@
 'use client';
-import type { Container, SingleOrMultiple } from '@tsparticles/engine';
-import Particles, { initParticlesEngine } from '@tsparticles/react';
+import type { Container, Engine, SingleOrMultiple } from '@tsparticles/engine';
+import Particles, { ParticlesProvider } from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
 import { motion, useAnimation } from 'motion/react';
 import React, { useId } from 'react';
-import { useEffect, useState } from 'react';
 
 import { useAnimationsEnabled } from '@/lib/motionPreference';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 
 import { useSnowEnabled } from '@/components/ui/snowfall';
@@ -30,6 +30,12 @@ const SMALL_SCREEN = '(max-width: 768px)';
 const SMALL_SCREEN_DENSITY_SCALE = 0.4;
 const FADE_IN_SECONDS = 1;
 
+// ParticlesProvider requires the same init callback for the app's lifetime,
+// so it lives at module scope.
+const initParticlesEngine = async (engine: Engine) => {
+  await loadSlim(engine);
+};
+
 export const SparklesCore = (props: ParticlesProps) => {
   const {
     id,
@@ -41,20 +47,11 @@ export const SparklesCore = (props: ParticlesProps) => {
     particleColor,
     particleDensity,
   } = props;
-  const [init, setInit] = useState(false);
-  const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const isSmallScreen = useMediaQuery(SMALL_SCREEN);
   // Changing this reloads the particles with the matching options.
   const snowEnabled = useSnowEnabled();
   const animationsEnabled = useAnimationsEnabled();
   const freeze = !animationsEnabled || (isSmallScreen && snowEnabled === true);
-  useEffect(() => {
-    setIsSmallScreen(window.matchMedia(SMALL_SCREEN).matches);
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => {
-      setInit(true);
-    });
-  }, []);
   const controls = useAnimation();
 
   const particlesLoaded = async (container?: Container) => {
@@ -73,7 +70,7 @@ export const SparklesCore = (props: ParticlesProps) => {
   const generatedId = useId();
   return (
     <motion.div animate={controls} className={cn(`opacity-0`, className)}>
-      {init && (
+      <ParticlesProvider init={initParticlesEngine}>
         <Particles
           id={id || generatedId}
           className={cn(`h-full w-full`)}
@@ -144,41 +141,48 @@ export const SparklesCore = (props: ParticlesProps) => {
                   retries: 0,
                 },
               },
-              color: {
-                value: particleColor || `#ffffff`,
-                animation: {
-                  h: {
-                    count: 0,
-                    enable: false,
-                    speed: 1,
-                    decay: 0,
-                    delay: 0,
-                    sync: true,
-                    offset: 0,
+              paint: {
+                color: {
+                  value: particleColor || `#ffffff`,
+                  animation: {
+                    h: {
+                      count: 0,
+                      enable: false,
+                      speed: 1,
+                      decay: 0,
+                      delay: 0,
+                      sync: true,
+                      offset: 0,
+                    },
+                    s: {
+                      count: 0,
+                      enable: false,
+                      speed: 1,
+                      decay: 0,
+                      delay: 0,
+                      sync: true,
+                      offset: 0,
+                    },
+                    l: {
+                      count: 0,
+                      enable: false,
+                      speed: 1,
+                      decay: 0,
+                      delay: 0,
+                      sync: true,
+                      offset: 0,
+                    },
                   },
-                  s: {
-                    count: 0,
-                    enable: false,
-                    speed: 1,
-                    decay: 0,
-                    delay: 0,
-                    sync: true,
-                    offset: 0,
-                  },
-                  l: {
-                    count: 0,
-                    enable: false,
-                    speed: 1,
-                    decay: 0,
-                    delay: 0,
-                    sync: true,
-                    offset: 0,
-                  },
+                },
+                fill: {
+                  enable: true,
+                },
+                stroke: {
+                  width: 0,
                 },
               },
               effect: {
                 close: true,
-                fill: true,
                 options: {},
                 type: {} as SingleOrMultiple<string> | undefined,
               },
@@ -187,14 +191,6 @@ export const SparklesCore = (props: ParticlesProps) => {
                 angle: {
                   offset: 0,
                   value: 90,
-                },
-                attract: {
-                  distance: 200,
-                  enable: false,
-                  rotate: {
-                    x: 3000,
-                    y: 3000,
-                  },
                 },
                 center: {
                   x: 50,
@@ -235,11 +231,6 @@ export const SparklesCore = (props: ParticlesProps) => {
                   enable: false,
                 },
                 straight: false,
-                trail: {
-                  enable: false,
-                  length: 10,
-                  fill: {},
-                },
                 vibrate: false,
                 warp: false,
               },
@@ -288,7 +279,6 @@ export const SparklesCore = (props: ParticlesProps) => {
               },
               shape: {
                 close: true,
-                fill: true,
                 options: {},
                 type: `circle`,
               },
@@ -308,9 +298,6 @@ export const SparklesCore = (props: ParticlesProps) => {
                   startValue: `random`,
                   destroy: `none`,
                 },
-              },
-              stroke: {
-                width: 0,
               },
               zIndex: {
                 value: 0,
@@ -453,7 +440,7 @@ export const SparklesCore = (props: ParticlesProps) => {
             detectRetina: !isSmallScreen,
           }}
         />
-      )}
+      </ParticlesProvider>
     </motion.div>
   );
 };

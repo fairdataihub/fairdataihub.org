@@ -16,7 +16,7 @@ interface TypingAnimationProps extends MotionProps {
   delay?: number;
   pauseDelay?: number;
   loop?: boolean;
-  as?: React.ElementType;
+  as?: keyof typeof motion & keyof HTMLElementTagNameMap;
   startOnView?: boolean;
   showCursor?: boolean;
   blinkCursor?: boolean;
@@ -40,10 +40,8 @@ export function TypingAnimation({
   cursorStyle = `line`,
   ...props
 }: TypingAnimationProps) {
-  const MotionComponent = useMemo(
-    () => motion.create(Component, { forwardMotionProps: true }),
-    [Component],
-  );
+  // motion's built-in tag components are created once and cached by motion.
+  const MotionComponent = motion[Component] as React.ElementType;
   const animationsEnabled = useAnimationsEnabled();
 
   const [displayedText, setDisplayedText] = useState<string>(``);
@@ -166,6 +164,7 @@ export function TypingAnimation({
       {...props}
     >
       {animationsEnabled ? displayedText : wordsToAnimate[0]}
+
       {animationsEnabled && shouldShowCursor && (
         <span
           className={cn(`inline-block`, blinkCursor && `animate-blink-cursor`)}

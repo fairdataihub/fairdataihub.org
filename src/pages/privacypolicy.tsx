@@ -56,6 +56,7 @@ export default function PrivacyPolicy() {
           reasons why you are asked to provide it, will be made clear to you at
           the point we ask you to provide your personal information.
         </p>
+
         <p className="content">
           If you contact us directly, we may receive additional information
           about you such as your name, email address, phone number, the contents
@@ -72,16 +73,22 @@ export default function PrivacyPolicy() {
         <div className="pl-8">
           <ul className="my-1 list-outside list-disc pb-3 text-base leading-7 text-gray-800">
             <li>Provide, operate, and maintain our website</li>
+
             <li>Improve, personalize, and expand our website</li>
+
             <li>Understand and analyze how you use our website</li>
+
             <li>Develop new products, services, features, and functionality</li>
+
             <li>
               Communicate with you, either directly or through one of our
               partners, including for customer service, to provide you with
               updates and other information relating to the website, and for
               marketing and promotional purposes
             </li>
+
             <li>Send you emails</li>
+
             <li>Find and prevent fraud</li>
           </ul>
         </div>
@@ -177,14 +184,17 @@ export default function PrivacyPolicy() {
               data disclose the categories and specific pieces of personal data
               that a business has collected about consumers.
             </li>
+
             <li>
               Request that a business delete any personal data about the
               consumer that a business has collected.
             </li>
+
             <li>
               Request that a business that sells a consumer&apos;s personal
               data, not sell the consumer&apos;s personal data.
             </li>
+
             <li>
               If you make a request, we have one month to respond to you. If you
               would like to exercise any of these rights, please contact us.
@@ -206,17 +216,20 @@ export default function PrivacyPolicy() {
               the right to request copies of your personal data. We may charge
               you a small fee for this service.
             </li>
+
             <li>
               <span className="italic"> The right to rectification </span> – You
               have the right to request that we correct any information you
               believe is inaccurate. You also have the right to request that we
               complete the information you believe is incomplete.
             </li>
+
             <li>
               <span className="italic"> The right to erasure </span> – You have
               the right to request that we erase your personal data, under
               certain conditions.
             </li>
+
             <li>
               <span className="italic">
                 {` `}
@@ -225,6 +238,7 @@ export default function PrivacyPolicy() {
               – You have the right to request that we restrict the processing of
               your personal data, under certain conditions.
             </li>
+
             <li>
               <span className="italic">
                 {` `}
@@ -233,6 +247,7 @@ export default function PrivacyPolicy() {
               {` `}– You have the right to object to our processing of your
               personal data, under certain conditions.
             </li>
+
             <li>
               <span className="italic"> The right to data portability </span>
               {` `}– You have the right to request that we transfer the data
@@ -296,6 +311,7 @@ export default function PrivacyPolicy() {
 
         <p className="content">
           <strong> Contact form: </strong>
+
           <Link href="/contact-us" passHref>
             <span className="text-url cursor-pointer text-base">
               &nbsp;https://fairdataihub.org/contact-us
@@ -305,6 +321,7 @@ export default function PrivacyPolicy() {
 
         <p className="content">
           <strong> Email: </strong>
+
           <a href="mailto:info@fairdataihub.org" className="text-url text-base">
             info@fairdataihub.org
           </a>

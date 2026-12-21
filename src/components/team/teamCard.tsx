@@ -45,21 +45,26 @@ const TeamCard: React.FC<TeamCardProps> = ({ profile }) => {
           className="rounded-xl"
         />
       </div>
+
       <div className="flex w-full flex-col px-0 py-3 sm:px-8 sm:py-4 md:w-1/2 lg:ml-2 lg:w-3/5">
         <h1 className="text-2xl font-semibold sm:text-xl lg:text-3xl">
           {profile.name}
         </h1>
+
         <h2 className="text-primary pb-1 text-xl font-medium sm:text-lg lg:text-2xl">
           {profile.title}
         </h2>
+
         <p className="font-asap text-lg text-black sm:text-base lg:text-lg">
           {profile.bio}
         </p>
+
         {profile.education.length > 0 && (
           <div className="py-2">
             <h3 className="sm:text-md text-primary pb-1 text-lg font-medium lg:text-xl">
               Education
             </h3>
+
             <ul>
               {profile.education.map((degree: string) => (
                 <li key={degree} className="font-asap">
@@ -69,6 +74,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ profile }) => {
             </ul>
           </div>
         )}
+
         <div className="flex py-3">
           {profile.twitter.show && (
             <a
@@ -93,6 +99,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ profile }) => {
               </svg>
             </a>
           )}
+
           {profile.github.show && (
             <a
               href={profile.github.link}
@@ -116,6 +123,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ profile }) => {
               </svg>
             </a>
           )}
+
           {profile.linkedin.show && (
             <a
               href={profile.linkedin.link}

@@ -50,6 +50,7 @@ const Blog: React.FC<BlogProps> = ({ filteredBlogList }) => {
       </div>
 
       <h2 className="sr-only">Posts</h2>
+
       <ul className="list-none">
         {filteredBlogList.map((post, idx) => {
           const { slug, frontMatter, timeToRead } = post;

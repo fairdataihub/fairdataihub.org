@@ -19,6 +19,7 @@ export default function Hero() {
               height={500}
             />
           </div>
+
           <div className="mt-6 flex w-full items-center justify-center p-5 md:hidden lg:mt-0 lg:w-1/2 lg:p-2">
             <LottieAnimation
               animationData={heroLottie}

@@ -125,6 +125,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           href={item.link}
         >
           <span className="relative z-20">{item.name}</span>
+
           <span className="absolute bottom-0 left-1/2 h-0.5 w-0 bg-pink-600 transition-all duration-300 group-hover:left-0 group-hover:w-full"></span>
         </a>
       ))}
@@ -249,8 +250,7 @@ export const NavbarButton = ({
   className?: string;
   variant?: 'primary' | 'secondary' | 'dark' | 'gradient';
 } & (
-  | React.ComponentPropsWithoutRef<'a'>
-  | React.ComponentPropsWithoutRef<'button'>
+  React.ComponentPropsWithoutRef<'a'> | React.ComponentPropsWithoutRef<'button'>
 )) => {
   const baseStyles = `px-4 py-2 rounded-md bg-white button bg-white text-black text-sm font-bold relative cursor-pointer hover:-translate-y-0.5 transition duration-200 inline-block text-center`;
 

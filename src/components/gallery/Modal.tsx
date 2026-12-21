@@ -47,6 +47,7 @@ export default function Modal({ images }: { images: ImageProps[] }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       />
+
       <div className="relative z-5 h-full w-full">
         <Carousel
           images={images}

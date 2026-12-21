@@ -145,6 +145,7 @@ export const FlipWords = ({
                 {ch}
               </motion.span>
             ))}
+
             <span className="inline-block">&nbsp;</span>
           </motion.span>
         ))}

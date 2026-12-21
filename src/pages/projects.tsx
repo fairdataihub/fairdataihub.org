@@ -35,10 +35,12 @@ export default function ProjectsPage() {
             <h1 className="text-4xl font-black tracking-tight text-pretty text-stone-900 sm:text-5xl dark:text-stone-100">
               Our Projects
             </h1>
+
             <p className="font-asap max-w-2xl text-lg text-stone-700 dark:text-stone-300">
               Open-source tools and platforms that make FAIR a habit.
             </p>
           </div>
+
           <div className="via-primary/60 h-px w-full bg-linear-to-r from-transparent to-transparent" />
         </motion.div>
 
@@ -49,6 +51,7 @@ export default function ProjectsPage() {
           >
             Ongoing
           </h2>
+
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ongoingProjects.map((p) => (
               <li key={p.slug}>
@@ -65,6 +68,7 @@ export default function ProjectsPage() {
           >
             Completed
           </h2>
+
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {completedProjects.map((p) => (
               <li key={p.slug}>

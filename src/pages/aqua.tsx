@@ -159,6 +159,7 @@ const Aqua: React.FC<{ publications: any[] }> = ({ publications }) => {
           },
         ]}
       />
+
       <ProjectInfoSection
         title={`Origin Story`}
         description={`The AQUA project was first born as an idea at the 2021 NIH SPARC Codeathon. The idea was to improve user query understandability and result display of the SPARC Portal search engine. AQUA received the fourth-place prize at the Codeathon.`}
@@ -171,6 +172,7 @@ const Aqua: React.FC<{ publications: any[] }> = ({ publications }) => {
           },
         ]}
       />
+
       <TeamMembers
         teamMembers={[
           {

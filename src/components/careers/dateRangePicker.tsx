@@ -55,6 +55,7 @@ export function DatePickerWithRange({
             )}
           >
             <CalendarIcon className="mr-2 h-4 w-4" aria-hidden="true" />
+
             {date?.from ? (
               date.to ? (
                 <>
@@ -72,7 +73,7 @@ export function DatePickerWithRange({
 
         <PopoverContent className="z-110 w-auto p-0" align="start">
           <Calendar
-            initialFocus
+            autoFocus
             mode="range"
             defaultMonth={currentDate}
             selected={date}

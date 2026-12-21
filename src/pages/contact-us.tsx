@@ -56,6 +56,7 @@ export default function ContactUs() {
           <h1 className="text-4xl font-black tracking-tight text-pretty text-stone-900 sm:text-5xl">
             Contact Us
           </h1>
+
           <p className="font-asap mt-3 max-w-xl text-lg text-stone-700">
             Have a question, feedback on one of our tools, or an idea for a
             collaboration? Send us a message and we&apos;ll be in touch.
@@ -67,20 +68,25 @@ export default function ContactUs() {
                 aria-hidden
                 className="text-primary mt-0.5 h-5 w-5 shrink-0"
               />
+
               <div>
                 <h2 className="font-semibold text-stone-900">Email</h2>
+
                 <a href="mailto:info@fairdataihub.org" className={linkClass}>
                   info@fairdataihub.org
                 </a>
               </div>
             </li>
+
             <li className="flex items-start gap-3">
               <MapPin
                 aria-hidden
                 className="text-primary mt-0.5 h-5 w-5 shrink-0"
               />
+
               <div>
                 <h2 className="font-semibold text-stone-900">Address</h2>
+
                 <address className="not-italic">
                   11107 Roselle St. Ste #211
                   <br />

@@ -14,6 +14,7 @@ const TitleWithIcon: React.FC<{ icon: React.ReactNode; text: string }> = ({
     <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/85 shadow-xs ring-1 ring-black/5 dark:bg-black/50">
       {icon}
     </div>
+
     <span className="text-2xl font-extrabold tracking-tight text-black md:text-2xl dark:text-white">
       {text}
     </span>
@@ -70,6 +71,7 @@ export default function BentoProjects() {
             and models using the SPARC Data Structure (SDS) and the SPARC
             Portal.
           </p>
+
           <Badges tags={[`Desktop`, `FAIR`, `SDS`]} />
         </>
       ),
@@ -95,6 +97,7 @@ export default function BentoProjects() {
             Generating a flagship AI-ready and ethically-sourced dataset to
             support future AI-driven discoveries in diabetes.
           </p>
+
           <Badges tags={[`Platform`, `Guidelines`, `Standards`, `FAIR`]} />
         </>
       ),
@@ -121,6 +124,7 @@ export default function BentoProjects() {
             posters, promoting collaboration and turning them into enduring
             research assets.
           </p>
+
           <Badges tags={[`Platform`, `Guidelines`]} />
         </>
       ),
@@ -148,6 +152,7 @@ export default function BentoProjects() {
             Alzheimer&apos;s, advancing AI-driven research under FAIR
             principles.
           </p>
+
           <Badges tags={[`Platform`, `Standards`, `Guidelines`]} />
         </>
       ),
@@ -189,6 +194,7 @@ export default function BentoProjects() {
         <p className="font-asap text-xl">
           There is a lot more in the pipeline!
         </p>
+
         <Link
           href="/projects"
           className="my-4 inline-block rounded-md border-none bg-black px-5 py-3 text-center text-base font-semibold text-white ring-2 ring-transparent ring-offset-2 transition duration-200 ease-in-out hover:ring-pink-600 focus:ring-pink-600"

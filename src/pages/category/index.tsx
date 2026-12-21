@@ -22,6 +22,7 @@ const Categories: React.FC<FuncProps> = ({ categoriesList }) => {
         <h1 className="mb-2 text-left text-4xl font-bold sm:text-4xl">
           Category
         </h1>
+
         <p>All topics published by the FAIR Data Innovations Hub</p>
       </div>
 

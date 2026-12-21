@@ -42,7 +42,7 @@ export default function Globe({
   }, [animationsEnabled]);
 
   const phiRef = useRef(0);
-  let width = 0;
+  const widthRef = useRef(0);
 
   const canvasRef = useRef(null);
   const pointerInteracting = useRef(null);
@@ -93,15 +93,15 @@ export default function Globe({
     }
   };
 
-  const setWidth = () => {
-    if (canvasRef.current) {
-      width = canvasRef.current.offsetWidth;
-    }
-  };
-
   useEffect(() => {
     let globe = null;
     let frameId = null;
+
+    const setWidth = () => {
+      if (canvasRef.current) {
+        widthRef.current = canvasRef.current.offsetWidth;
+      }
+    };
 
     const initGlobe = () => {
       if (!canvasRef.current) {
@@ -112,15 +112,15 @@ export default function Globe({
       setWidth();
 
       // Wait for the canvas to have actual dimensions before initializing
-      if (width <= 0) {
+      if (widthRef.current <= 0) {
         frameId = requestAnimationFrame(initGlobe);
         return;
       }
 
       globe = createGlobe(canvasRef.current, {
         devicePixelRatio: 2,
-        width: width * 2,
-        height: width * 2,
+        width: widthRef.current * 2,
+        height: widthRef.current * 2,
         scale: scale,
         mapBrightness: brightness,
         dark: dark,
@@ -140,8 +140,8 @@ export default function Globe({
           }
 
           state.phi = phiRef.current + r.get();
-          state.width = width * 2;
-          state.height = width * 2;
+          state.width = widthRef.current * 2;
+          state.height = widthRef.current * 2;
         },
       });
     };
@@ -154,6 +154,8 @@ export default function Globe({
       if (frameId) cancelAnimationFrame(frameId);
       if (globe) globe.destroy();
     };
+    // The globe is built once on mount; its props are fixed configuration.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

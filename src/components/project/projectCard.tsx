@@ -98,11 +98,13 @@ export default function ProjectCard({
               <span className="group-hover:text-primary group-active:text-primary text-xs text-stone-500 transition-colors dark:text-stone-400">
                 Learn more
               </span>
+
               <Icon
                 icon="solar:arrow-right-broken"
                 className="group-hover:text-primary group-active:text-primary h-4 w-4 transition-colors"
                 aria-hidden="true"
               />
+
               <span className="bg-primary absolute -bottom-1 left-1/2 h-0.5 w-0 transition-all duration-300 group-hover:left-0 group-hover:w-full group-active:left-0 group-active:w-full" />
             </div>
           </div>

@@ -148,6 +148,7 @@ export default function Carousel({
           onClick={closeModal}
           aria-hidden="true"
         />
+
         <div className="relative z-20 flex min-h-0 flex-1 flex-col items-center justify-center px-4 pt-20 pb-4">
           <Slider
             {...mainSettings}
@@ -169,6 +170,7 @@ export default function Carousel({
               );
             })}
           </Slider>
+
           <style jsx global>{`
             .gallery-main-slider .slick-list,
             .gallery-main-slider .slick-track {
@@ -190,9 +192,11 @@ export default function Carousel({
               <span className="text-xs opacity-80 sm:text-sm">
                 {images[index]?.date ?? ``}
               </span>
+
               {(images[index]?.description || images[index]?.alt) && (
                 <>
                   <span className="mx-2 opacity-40">•</span>
+
                   <span className="text-xs sm:text-sm">
                     {images[index]?.description || images[index]?.alt}
                   </span>
@@ -212,6 +216,7 @@ export default function Carousel({
             >
               <Icon icon="mdi:open-in-new" className="h-5 w-5" />
             </a>
+
             <button
               type="button"
               onClick={() => {

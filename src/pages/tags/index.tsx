@@ -72,6 +72,7 @@ const Tags: React.FC<TagsProps> = ({ tagsList }) => {
                         className="group hover:border-light-accent hover:text-accent mr-2 flex cursor-pointer items-center rounded-lg border border-slate-300 px-2 py-1 text-sm transition-all"
                       >
                         <div className="mr-2 font-medium">{tag}</div>
+
                         <div className="group-hover:bg-light-accent/20 flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 p-1 transition-all">
                           {count}
                         </div>
@@ -80,6 +81,7 @@ const Tags: React.FC<TagsProps> = ({ tagsList }) => {
                   );
                 })}
               </div>
+
               <hr className="mt-8 mb-2 border-slate-200" />
             </div>
           );

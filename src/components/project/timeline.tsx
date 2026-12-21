@@ -18,6 +18,7 @@ const Timeline: React.FC<TimelineItemList> = ({ timelineList }) => {
                       <div className="pointer-events-none h-full w-1 bg-gray-200"></div>
                     </div>
                   )}
+
                   <div className="bg-light-accent relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white">
                     {index != timelineList.length - 1 ? (
                       <Icon
@@ -33,10 +34,12 @@ const Timeline: React.FC<TimelineItemList> = ({ timelineList }) => {
                       />
                     )}
                   </div>
+
                   <div className="grow pl-4">
                     <h3 className="font-semibold">
                       {item.longDate} - {item.title}
                     </h3>
+
                     <p className="font-asap w-full text-base text-black">
                       {item.content}
                     </p>

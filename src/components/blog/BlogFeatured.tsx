@@ -52,6 +52,7 @@ export default function BlogFeatured({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             priority
           />
+
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/10 via-black/0 to-black/0" />
         </div>
       </Link>
@@ -86,10 +87,12 @@ export default function BlogFeatured({
                     </div>
                   ))}
                 </Link>
+
                 <span>
                   {resolvedAuthors.map((author, i) => (
                     <span key={author.id}>
                       {i > 0 && <span className="mr-0.5">,</span>}
+
                       <Link
                         href={`/authors/${author.id}`}
                         className="inline-flex min-h-6 items-center hover:underline"
@@ -100,15 +103,21 @@ export default function BlogFeatured({
                   ))}
                 </span>
               </div>
+
               <span className="text-slate-300 select-none">•</span>
             </>
           )}
+
           <time dateTime={date}>{dayjs(date).format(`MMMM D, YYYY`)}</time>
+
           <span className="text-slate-300 select-none">•</span>
+
           <span>{timeToRead} min read</span>
+
           {category && (
             <>
               <span className="text-slate-300 select-none">•</span>
+
               <div className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900">
                 {category}
               </div>

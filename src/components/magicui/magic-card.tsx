@@ -159,6 +159,7 @@ export function MagicCard({
       className={cn(`group relative rounded-[inherit]`, className)}
     >
       <div className="bg-border absolute inset-0 rounded-[inherit]" />
+
       <div className="bg-background absolute inset-px rounded-[inherit]" />
 
       {/* Glow layer */}

@@ -62,6 +62,7 @@ const Blog: React.FC<BlogProps> = ({ filteredBlogList }) => {
           {filteredBlogList.length === 1 ? `post` : `posts`} tagged with &quot;
           {niceLabel}&quot;
         </h1>
+
         <Link
           href="/tags"
           className="text-url cursor-pointer text-left hover:underline"
@@ -73,6 +74,7 @@ const Blog: React.FC<BlogProps> = ({ filteredBlogList }) => {
       <hr className="mx-6 my-2 border-dashed border-slate-200" />
 
       <h2 className="sr-only">Posts</h2>
+
       <ul className="list-none">
         {filteredBlogList.map((post, idx) => {
           const { slug, frontMatter, timeToRead } = post;

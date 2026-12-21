@@ -1,5 +1,7 @@
 import { Snowflake } from 'lucide-react';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+
+import { useMediaQuery } from '@/lib/useMediaQuery';
 
 const STORAGE_KEY = 'snowfall-enabled';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
@@ -79,6 +81,7 @@ export function SnowToggle() {
           className={`h-4 w-4 ${enabled ? 'text-sky-500' : 'text-gray-400'} transition group-hover:text-pink-600`}
           aria-hidden="true"
         />
+
         {!enabled && (
           <span
             aria-hidden="true"
@@ -182,16 +185,7 @@ const MAX_FLAKES = 120;
 export default function Snowfall() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const enabled = useSnowEnabled();
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(REDUCED_MOTION);
-    setReducedMotion(mq.matches);
-
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+  const reducedMotion = useMediaQuery(REDUCED_MOTION);
 
   useEffect(() => {
     if (!enabled) return;

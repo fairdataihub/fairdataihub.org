@@ -71,7 +71,7 @@ export default function handler(
           ],
         });
         res.status(200).json({ success: true });
-      } catch (error) {
+      } catch {
         const response = { success: false };
         res.status(400).json(response);
       }

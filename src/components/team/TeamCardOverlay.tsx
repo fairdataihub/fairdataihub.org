@@ -70,6 +70,7 @@ export default function TeamCardOverlay({
           <span className="block text-left text-2xl leading-tight font-extrabold text-white drop-shadow">
             {profile.name}
           </span>
+
           {profile?.title && (
             <div className="mt-1 flex items-start text-white/95">
               <Icon
@@ -77,6 +78,7 @@ export default function TeamCardOverlay({
                 className="mr-2 h-5 w-5"
                 aria-hidden
               />
+
               <span className="text-left text-sm font-semibold">
                 {profile.title}
               </span>

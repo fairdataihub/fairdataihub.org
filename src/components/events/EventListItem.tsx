@@ -67,6 +67,7 @@ export default function EventListItem({
                       {type}
                     </span>
                   )}
+
                   {location && (
                     <span className="group-hover:border-primary/50 max-w-full rounded-lg border border-slate-300 px-2 py-0.5 transition-all">
                       {location}
@@ -84,6 +85,7 @@ export default function EventListItem({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-slate-700">
                 <span className="group-hover:text-primary items-center text-sm font-medium transition-all">
                   {isPast ? `View recap` : `Learn more`}
+
                   <Icon
                     icon="solar:arrow-right-broken"
                     className="ml-1 inline h-4 w-4"

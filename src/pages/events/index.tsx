@@ -90,9 +90,11 @@ export default function Events({ eventsList }: EventsProps) {
           <h1 className="text-4xl font-black tracking-tight text-pretty text-stone-900 sm:text-5xl dark:text-stone-100">
             Events
           </h1>
+
           <p className="font-asap my-2 max-w-2xl text-lg text-stone-700 dark:text-stone-300">
             Join our talks, workshops, and community sessions on FAIR practices.
           </p>
+
           <div className="via-primary/60 h-px w-full bg-linear-to-r from-transparent to-transparent" />
         </motion.header>
 
@@ -157,6 +159,7 @@ export default function Events({ eventsList }: EventsProps) {
                   <h3 className="mb-2 text-sm font-semibold tracking-wide text-slate-500">
                     {year}
                   </h3>
+
                   <ul className="space-y-3">
                     {items.map(({ slug, frontMatter }) => (
                       <EventListItem

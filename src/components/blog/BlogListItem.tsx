@@ -100,10 +100,12 @@ export default function BlogListItem({
                       </div>
                     ))}
                   </Link>
+
                   <span>
                     {resolvedAuthors.map((author, i) => (
                       <span key={author.id}>
                         {i > 0 && <span className="mr-0.5">,</span>}
+
                         <Link
                           href={`/authors/${author.id}`}
                           className="inline-flex min-h-6 items-center hover:underline"
@@ -114,11 +116,15 @@ export default function BlogListItem({
                     ))}
                   </span>
                 </div>
+
                 <span className="text-slate-300 select-none">•</span>
               </>
             )}
+
             <time dateTime={date}>{dayjs(date).format(`MMM D, YYYY`)}</time>
+
             <span className="text-slate-300 select-none">•</span>
+
             <span>{timeToRead} min read</span>
           </div>
 

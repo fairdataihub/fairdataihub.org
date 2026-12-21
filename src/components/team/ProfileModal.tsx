@@ -26,6 +26,7 @@ function Chip({
       className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
     >
       {icon}
+
       {children}
     </span>
   );
@@ -144,6 +145,7 @@ export default function ProfileModal({
                             priority
                           />
                         )}
+
                         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,rgba(0,0,0,0.06),transparent)]" />
                       </div>
 
@@ -158,6 +160,7 @@ export default function ProfileModal({
                         >
                           <Icon icon="mdi:linkedin" className="h-6 w-6" />
                         </SocialIcon>
+
                         <SocialIcon
                           href={
                             profile?.github?.show
@@ -168,6 +171,7 @@ export default function ProfileModal({
                         >
                           <Icon icon="mdi:github" className="h-6 w-6" />
                         </SocialIcon>
+
                         <SocialIcon
                           href={
                             profile?.twitter?.show
@@ -178,6 +182,7 @@ export default function ProfileModal({
                         >
                           <Icon icon="mdi:twitter" className="h-6 w-6" />
                         </SocialIcon>
+
                         <SocialIcon
                           href={
                             profile?.orcid?.show
@@ -188,6 +193,7 @@ export default function ProfileModal({
                         >
                           <Icon icon="simple-icons:orcid" className="h-6 w-6" />
                         </SocialIcon>
+
                         <SocialIcon
                           href={
                             profile?.website?.show
@@ -205,6 +211,7 @@ export default function ProfileModal({
                       <DialogTitle className="text-2xl leading-tight font-extrabold text-slate-900 sm:text-3xl">
                         {profile?.name}
                       </DialogTitle>
+
                       {profile?.title && (
                         <p className="mt-1 text-sm font-medium text-slate-700">
                           {profile.title}
@@ -222,6 +229,7 @@ export default function ProfileModal({
                             {profile.location}
                           </Chip>
                         )}
+
                         {profile?.organization && (
                           <Chip
                             icon={
@@ -232,6 +240,7 @@ export default function ProfileModal({
                             {profile.organization}
                           </Chip>
                         )}
+
                         {formatStartDate(profile?.startDate) && (
                           <Chip
                             icon={
@@ -254,6 +263,7 @@ export default function ProfileModal({
                         <Icon icon="mdi:information" className="h-5 w-5" />
                         About
                       </h3>
+
                       <p className="mt-2 text-[15px] leading-relaxed text-slate-700">
                         {profile?.bio}
                       </p>
@@ -268,6 +278,7 @@ export default function ProfileModal({
                             />
                             Education
                           </h3>
+
                           <ul className="mt-2 space-y-1.5 text-[15px] text-slate-700">
                             {profile.education.map((deg, i) => {
                               const parts = [

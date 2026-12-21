@@ -42,6 +42,7 @@ export default function Blog({ blogList }: BlogProps) {
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute top-0 left-1/2 h-180 w-250 -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(211,75,171,0.30),rgba(211,75,171,0.12)_40%,transparent_75%)] blur-3xl" />
       </div>
+
       <section className="container mx-auto max-w-7xl px-4 pt-8 pb-16">
         <Seo
           templateTitle="Blog"
@@ -61,12 +62,15 @@ export default function Blog({ blogList }: BlogProps) {
             <h1 className="sr-only">
               Learn New Tools, Guides, FAIR Practices, Updates
             </h1>
+
             <p
               className="text-4xl font-black tracking-tight text-pretty text-stone-900 sm:text-5xl dark:text-stone-100"
               aria-hidden="true"
             >
               <span>Learn</span>
+
               {` `}
+
               <TypingAnimation
                 words={[`New Tools`, `Guides`, `FAIR Practices`, `Updates`]}
                 blinkCursor={true}

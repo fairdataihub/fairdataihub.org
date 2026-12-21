@@ -32,10 +32,12 @@ export default function ProjectAbout({
         <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
           {title}
         </h2>
+
         <p className="font-asap mt-3 text-base text-stone-700 sm:text-lg lg:mt-4">
           {description}
         </p>
       </div>
+
       <div className={`mt-12 grid gap-6 ${gridCols}`}>
         {features.map((feature, index) => (
           <div
@@ -46,14 +48,17 @@ export default function ProjectAbout({
               <div className="bg-primary/10 text-primary-dark group-hover:bg-primary/20 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:shadow-[0_0_16px_rgba(219,39,119,0.25)]">
                 <Icon icon={feature.icon} width={38} height={38} />
               </div>
+
               <h3 className="text-xl font-semibold text-stone-900">
                 {feature.title}
               </h3>
             </div>
+
             <div>
               <p className="font-asap mt-2 text-base leading-relaxed text-stone-700">
                 {feature.description}
               </p>
+
               {feature.link && (
                 <div className="mt-3 inline-flex md:mt-2">
                   <a
@@ -64,12 +69,14 @@ export default function ProjectAbout({
                   >
                     <span className="relative z-20 inline-flex items-center gap-1">
                       {feature.link.text}
+
                       <Icon
                         icon="solar:arrow-right-broken"
                         width={18}
                         height={18}
                       />
                     </span>
+
                     <span className="absolute -bottom-1 left-1/2 h-0.5 w-0 bg-pink-600 transition-all duration-300 group-hover/link:left-0 group-hover/link:w-full" />
                   </a>
                 </div>

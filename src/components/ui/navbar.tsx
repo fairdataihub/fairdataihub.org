@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -51,28 +52,31 @@ export default function NavMenu() {
       <Navbar className="px-3">
         <NavBody className="hidden lg:flex">
           <NavbarLogo />
+
           <NavItems items={navItems} />
         </NavBody>
 
         <MobileNav>
           <MobileNavHeader>
             <NavbarLogo />
+
             <MobileNavToggle
               ref={toggleRef}
               isOpen={isOpen}
               onClick={toggleMobileMenu}
             />
           </MobileNavHeader>
+
           <MobileNavMenu isOpen={isOpen} onClose={toggleMobileMenu}>
             {navItems.map((item, idx) => (
-              <a
+              <Link
                 key={`mobile-link-${idx}`}
                 href={item.link}
                 onClick={toggleMobileMenu}
                 className="block w-full px-4 py-2 text-left text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100"
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
           </MobileNavMenu>
         </MobileNav>

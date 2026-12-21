@@ -48,6 +48,7 @@ const PublicationsList: React.FC<PublicationsItemList> = ({
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
             Impact related to this project
           </h2>
+
           <p className="mt-2 text-sm text-stone-600">
             Showing <span className="font-semibold">{publications.length}</span>
             {` `}
@@ -62,6 +63,7 @@ const PublicationsList: React.FC<PublicationsItemList> = ({
           data-umami-event-projects={impactProjects}
         >
           <span>View all our impact</span>
+
           <span aria-hidden>↗</span>
         </Link>
       </div>
@@ -83,6 +85,7 @@ const PublicationsList: React.FC<PublicationsItemList> = ({
                     >
                       {publication.title}
                     </a>
+
                     {publication.subtitle ? (
                       <p className="mt-0.5 line-clamp-2 text-sm text-stone-600">
                         {publication.subtitle}
@@ -105,6 +108,7 @@ const PublicationsList: React.FC<PublicationsItemList> = ({
                       />
                       Open
                     </a>
+
                     <button
                       type="button"
                       onClick={() =>
@@ -126,6 +130,7 @@ const PublicationsList: React.FC<PublicationsItemList> = ({
                           aria-hidden="true"
                         />
                       )}
+
                       {copiedUrl === publication.url ? `Copied` : `Copy`}
                     </button>
                   </div>
@@ -137,6 +142,7 @@ const PublicationsList: React.FC<PublicationsItemList> = ({
                       {publication.year}
                     </span>
                   )}
+
                   {publication.type && (
                     <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-800">
                       {publication.type}

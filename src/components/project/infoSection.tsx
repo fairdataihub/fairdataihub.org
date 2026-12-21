@@ -56,6 +56,7 @@ const ProjectInfoSection: React.FC<InfoSectionProps> = ({
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="md:max-w-[80%]">
               <h3 className="text-2xl font-bold text-stone-900">{title}</h3>
+
               <p className="font-asap mt-3 text-sm text-stone-700 sm:text-base">
                 {description}
               </p>
@@ -92,12 +93,14 @@ const ProjectInfoSection: React.FC<InfoSectionProps> = ({
                     >
                       <span className="relative z-20 inline-flex items-center gap-1">
                         {link.text}
+
                         <Icon
                           icon="solar:arrow-right-broken"
                           width={18}
                           height={18}
                         />
                       </span>
+
                       <span className="pointer-events-none absolute -bottom-1 left-1/2 h-0.5 w-0 bg-pink-600 transition-all duration-300 group-hover/link:left-0 group-hover/link:w-full" />
                     </a>
                   ))}
@@ -127,6 +130,7 @@ const ProjectInfoSection: React.FC<InfoSectionProps> = ({
               <p className="mb-4 text-sm font-semibold tracking-wide text-stone-500 uppercase">
                 Funders & collaborators
               </p>
+
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {funders.map((funder) => (
                   <a
@@ -143,6 +147,7 @@ const ProjectInfoSection: React.FC<InfoSectionProps> = ({
                       height={150}
                       className="h-16 w-auto object-contain"
                     />
+
                     <p className="font-asap mt-2 text-center text-sm text-stone-800">
                       {funder.name}
                     </p>

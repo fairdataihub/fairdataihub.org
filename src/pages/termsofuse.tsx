@@ -76,14 +76,17 @@ export default function TermsOfUse() {
               You shall not sell, rent, lease, transfer, assign, distribute,
               host, or otherwise commercially exploit the Site.
             </li>
+
             <li>
               You shall not change, make derivative works of, disassemble,
               reverse compile or reverse engineer any part of the Site.
             </li>
+
             <li>
               You shall not access the Site in order to build a similar or
               competitive website.
             </li>
+
             <li>
               Except as expressly stated herein, no part of the Site may be
               copied, reproduced, distributed, republished, downloaded,
@@ -274,23 +277,29 @@ export default function TermsOfUse() {
         <div className="pl-8">
           <ul className="my-1 list-outside list-disc pb-3 text-base leading-7 text-gray-800">
             <li>your physical or electronic signature;</li>
+
             <li>
               identification of the copyrighted work(s) that you claim to have
               been infringed;
             </li>
+
             <li>
               identification of the material on our services that you claim is
               infringing and that you request us to remove;
             </li>
+
             <li>
               sufficient information to permit us to locate such material;
             </li>
+
             <li>your address, telephone number, and e-mail address;</li>
+
             <li>
               a statement that you have a good faith belief that use of the
               objectionable material is not authorized by the copyright owner,
               its agent, or under the law; and
             </li>
+
             <li>
               a statement that the information in the notification is accurate,
               and under penalty of perjury, that you are either the owner of the
@@ -649,6 +658,7 @@ export default function TermsOfUse() {
 
         <p className="content">
           <strong> Contact form: </strong>
+
           <Link href="/contact-us" passHref>
             <span className="text-url cursor-pointer text-base">
               https://fairdataihub.org/contact-us
@@ -658,6 +668,7 @@ export default function TermsOfUse() {
 
         <p className="content">
           <strong> Email: </strong>
+
           <a href="mailto:info@fairdataihub.org" className="text-url text-base">
             info@fairdataihub.org
           </a>
